@@ -914,8 +914,8 @@ const XLIB={
 
 // ── TREINOS (dow: 1=Seg … 4=Qui) ──
 const XW={
-  A:{dow:1,nome:'Pernas + Ombro',cor:'var(--orange)',ex:['agach','leg','flexora','desenv','elev','ralt','corda'],nota:'Os 2 últimos em <strong>bi-set</strong> (um seguido do outro, 60s depois do par).'},
-  B:{dow:2,nome:'Peito + Tríceps',cor:'var(--blue)',ex:['supino','incl','cross','testa','paralela','tpolia'],nota:'Tríceps é 2/3 do braço: este é o dia que mais aumenta a medida.'},
+  A:{dow:2,nome:'Pernas + Ombro',cor:'var(--orange)',ex:['agach','leg','flexora','desenv','elev','ralt','corda'],nota:'Os 2 últimos em <strong>bi-set</strong> (um seguido do outro, 60s depois do par).'},
+  B:{dow:1,nome:'Peito + Tríceps',cor:'var(--blue)',ex:['supino','incl','cross','testa','paralela','tpolia'],nota:'Tríceps é 2/3 do braço: este é o dia que mais aumenta a medida.'},
   C:{dow:3,nome:'Costas + Bíceps',cor:'var(--green)',ex:['puxada','remada','facepull','rdireta','rincl','martelo'],nota:'Costas primeiro, bíceps com tudo depois.'},
   D:{dow:4,nome:'Braços + Ombro',cor:'var(--accent)',ex:['supfech','rscott','corda','rconc','frances','martelo','elev'],nota:'<strong>Bi-sets</strong>: 1º+2º, 3º+4º, 5º+6º sem descanso entre os dois, 75s depois do par. Treine cedo: à noite tem futebol.'},
 };
@@ -935,7 +935,7 @@ function xEff(id){const X=Object.assign({},XLIB[id]),P=xPhase();
   return X;}
 
 const XWEEK=[
-  {k:'A',ico:'🦵',t:'Pernas'},{k:'B',ico:'💪',t:'Peito+Tri'},{k:'C',ico:'💪',t:'Costas+Bi'},
+  {k:'B',ico:'💪',t:'Peito+Tri'},{k:'A',ico:'🦵',t:'Pernas'},{k:'C',ico:'💪',t:'Costas+Bi'},
   {k:'D',ico:'🔥',t:'Braços+⚽'},{k:'R',ico:'😴',t:'Descanso'},{k:'F',ico:'🫁',t:'4×4'},{k:'Z',ico:'🚶',t:'Livre'}];
 
 // ── ESTADO ──
@@ -1028,7 +1028,7 @@ function xTodayWorkout(){
   return Object.keys(XW).find(k=>XW[k].dow===dow)||'A';
 }
 function cBuildChips(){
-  document.getElementById('c-chips').innerHTML=Object.keys(XW).map(k=>{
+  document.getElementById('c-chips').innerHTML=Object.keys(XW).sort((a,b)=>XW[a].dow-XW[b].dow).map(k=>{
     const w=XW[k];
     return `<button class="c_chip${k===cDiaAtivo?' active':''}" onclick="cSelectDia('${k}')">${C_DIAS_SEMANA[w.dow]} · ${w.nome.split(' + ')[0]}</button>`;
   }).join('');
@@ -1244,7 +1244,7 @@ function xPlanFor(key,gameKey){
   if(dow===5)return {t:'Descanso',p:null,c:'var(--fg2)',n:'Sem treino. É aqui que o braço cresce.'};
   if(dow===4)return {t:'Braços + ⚽ Futebol',p:null,c:'var(--accent)',n:'Futebol conta como fôlego. Dê a nota no final.'};
   const w=Object.values(XW).find(x=>x.dow===dow);
-  return {t:w?w.nome:'Academia',p:null,c:w?w.cor:'var(--accent)',n:dow===1&&dg>0&&dg<=4?'Semana do jogo: pernas com 1 série a menos.':'Sem corrida hoje.'};
+  return {t:w?w.nome:'Academia',p:null,c:w?w.cor:'var(--accent)',n:dow===2&&dg>0&&dg<=4?'Semana do jogo: pernas com 1 série a menos.':'Sem corrida hoje.'};
 }
 function xSetGame(v){if(!v)return;xGame=v;ls.set('cx_game',v);xRenderFol();}
 function xRenderFol(){
