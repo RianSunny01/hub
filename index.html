@@ -555,12 +555,12 @@ nav::-webkit-scrollbar{display:none;}
   <div id="cs-visao" class="c_section active">
     <div class="c_hero">
       <div class="c_hero-meta">
-        <span class="c_badge ac">FOCO BRAÇOS</span>
-        <span class="c_badge">25 NOV → 1 JAN</span>
+        <span class="c_badge ac">BULKING</span>
+        <span class="c_badge">15 DEZ → 15 MAR</span>
         <span class="c_badge">ACADEMIA</span>
       </div>
-      <h1>Braço<br>Grande</h1>
-      <p style="color:var(--fg2);margin-top:8px;font-size:14px;">4 dias de academia de até 1 hora, braço treinado nos 4. Progressão por carga, registrada a cada treino.</p>
+      <h1>Bulking<br>13 Semanas</h1>
+      <p style="color:var(--fg2);margin-top:8px;font-size:14px;">4 dias de academia de até 1 hora, ênfase em braço e ombro. Depois: cutting.</p>
       <div class="x_card" style="margin-top:14px">
         <div class="x_lbl">Semana Padrão</div>
         <div id="x-week-grid" class="x_week"></div>
@@ -571,11 +571,11 @@ nav::-webkit-scrollbar{display:none;}
     </div>
     <div class="c_stats">
       <div class="c_stat"><div class="c_num" id="c-dias-feitos">0</div><div class="c_lbl">Treinos</div></div>
-      <div class="c_stat"><div class="c_num" id="c-dia-atual">—</div><div class="c_lbl">Dia (de 38)</div></div>
+      <div class="c_stat"><div class="c_num" id="c-dia-atual">—</div><div class="c_lbl">Dia (de 91)</div></div>
       <div class="c_stat"><div class="c_num" id="c-pct">0%</div><div class="c_lbl">Progresso</div></div>
     </div>
     <div class="c_progwrap">
-      <div class="c_proglbl"><span>Início — 25 Nov</span><span>Meta — 1 Jan 2027</span></div>
+      <div class="c_proglbl"><span>Início — 15 Dez</span><span>Fim — 15 Mar 2027</span></div>
       <div class="c_progbar"><div class="c_progfill" id="c-prog" style="width:0%"></div></div>
     </div>
     <div class="x_card">
@@ -588,7 +588,8 @@ nav::-webkit-scrollbar{display:none;}
         <li><strong>Treino de no máximo 1 hora:</strong> 2 min de descanso nos compostos (supino, puxada, agachamento), 60–75s nos de braço. Cada treino mostra o tempo estimado. Não pegue o celular entre as séries.</li>
       </ol>
     </div>
-    <div class="c_aviso"><strong>⚡ Expectativa real:</strong> em 5 semanas, um ganho bom de braço é <strong>1 a 2 cm</strong> de medida, parte disso volume de glicogênio e água por comer bem. Não existe "ganho absurdo" em 37 dias, com nenhum treino. O que faz o braço <em>parecer</em> bem maior até lá: <strong>tríceps</strong> (é 2/3 do braço, por isso ele tem mais séries), <strong>ombro lateral</strong> (alarga a silhueta) e comer acima do gasto todos os dias. Faltou comida ou sono, o treino não compensa.</div>
+    <div class="x_card" id="x-phase-card"></div>
+    <div class="c_aviso"><strong>⚡ Regra do bulking:</strong> ganhe <strong>0,5 a 0,75 kg por semana</strong>. Mais de 1 kg por semana ou cintura subindo mais de 1 cm por semana = é gordura: tire 1 dosador do hipercalórico. Em 3 meses dá para ganhar uns <strong>2 a 4 kg de músculo</strong>. Depois de 15/03: <strong>cutting de 4 a 6 semanas</strong> para tirar o excesso de gordura e aparecer o shape.</div>
   </div>
 
   <!-- TREINO -->
@@ -679,7 +680,7 @@ nav::-webkit-scrollbar{display:none;}
   <!-- NUTRIÇÃO -->
   <div id="cs-nutri" class="c_section">
     <h2 style="margin-bottom:4px">Nutrição</h2>
-    <p style="color:var(--fg2);font-size:13px;margin-bottom:12px">Base: ovo. Meta: ~40 kcal e 2g de proteína por kg de peso.</p>
+    <p style="color:var(--fg2);font-size:13px;margin-bottom:12px">Bulking: ~45 kcal e 2g de proteína por kg de peso. Base: ovo + shake Max.</p>
     <div class="x_card">
       <label class="x_field" style="max-width:160px">Seu peso (kg)<input type="number" inputmode="decimal" step="0.1" id="x-nut-peso" class="x_inp" onchange="xSaveNutPeso()"></label>
       <div id="x-nut-out" style="margin-top:12px"></div>
@@ -698,16 +699,16 @@ nav::-webkit-scrollbar{display:none;}
         <div class="c_nt">Pré-treino (1h antes)</div><div class="c_nk">~350</div>
         <div class="c_nd">Pão com pasta de amendoim + banana</div>
       </div>
-      <div class="c_nc" style="grid-column:1/-1">
-        <div class="c_nt">Shake Pós-Treino</div><div class="c_nk">~700</div>
-        <div class="c_nd"><strong>2 doses whey (60g)</strong> + 400ml leite integral + 1 banana + 2 col. aveia + 1 col. pasta de amendoim<br><span style="color:var(--acc-fg);font-weight:700">~55g proteína · até 1h após o treino</span></div>
+      <div class="c_nc" style="grid-column:1/-1;border-color:var(--accent)">
+        <div class="c_nt">Shake Max (pós-treino)</div><div class="c_nk">~1.050</div>
+        <div class="c_nd"><strong>5 dosadores Mass Titanium 17500</strong> (160g) + <strong>1 dose 100% Whey Max</strong> + 300ml leite integral + 1 banana + 2 col. aveia<br><span style="color:var(--acc-fg);font-weight:700">~50g proteína · até 1h após o treino · sexta: à tarde</span><br><span style="font-size:11px">Valores aproximados: confira o rótulo do seu sabor.</span></div>
       </div>
       <div class="c_nc" style="grid-column:1/-1">
         <div class="c_nt">Jantar</div><div class="c_nk">~450</div>
         <div class="c_nd">2 ovos · arroz · 1 concha de feijão · salada<br><span style="color:var(--acc-fg);font-weight:700">~20g proteína</span></div>
       </div>
     </div>
-    <div class="c_aviso"><strong>Regras:</strong> creatina 3–5g todo dia, inclusive no descanso. Na sexta (descanso), tome o shake à tarde mesmo sem treino. Pese toda segunda: subir 0,3–0,5 kg por semana é o ritmo certo. Não subiu em 2 semanas → some 1 concha de arroz por dia. Sábado (corrida) e quinta (futebol): +1 banana e +1 concha de arroz.</div>
+    <div class="c_aviso"><strong>Regras:</strong> creatina 3–5g todo dia, inclusive no descanso. Na sexta (descanso), tome o shake à tarde mesmo sem treino. Pese toda segunda, em jejum: subir 0,5–0,75 kg por semana é o ritmo do bulking. Não subiu em 2 semanas → some 1 concha de arroz ou 1 col. de pasta de amendoim por dia. Subiu mais de 1 kg na semana → tire 1 dosador do hipercalórico. Sábado (corrida) e quinta (futebol): +1 banana e +1 concha de arroz.</div>
   </div>
 </div><!-- /hpage-cal -->
 
@@ -861,10 +862,10 @@ function undoCalTreino(){
 }
 
 // ═══════════════════════════════════════════════════════
-// ACADEMIA — FOCO BRAÇOS (25 NOV → 1 JAN) + FÔLEGO
+// ACADEMIA — BULKING 13 SEMANAS, FOCO BRAÇOS (15 DEZ → 15 MAR)
 // ═══════════════════════════════════════════════════════
-const C_INICIO=new Date(2026,10,25);
-const C_TOTAL=38; // 25/11 → 01/01
+const C_INICIO=new Date(2026,11,15);
+const C_TOTAL=91; // 15/12 → 15/03 (13 semanas)
 const C_DIAS_SEMANA=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 const C_TREINO_DAYS=[1,2,3,4]; // Seg–Qui
 
@@ -886,6 +887,9 @@ const XLIB={
   leg:{nome:'Leg Press',musc:'Quadríceps',sets:3,min:10,max:15,inc:10,dica:'Desce até 90° no joelho. Não trava o joelho em cima.'},
   agach:{nome:'Agachamento (livre ou Smith)',musc:'Pernas',sets:3,min:8,max:12,inc:2.5,dica:'Desce controlado em 2s. Peso total da barra.'},
   flexora:{nome:'Cadeira Flexora',musc:'Posterior',sets:3,min:10,max:15,inc:5,dica:'Segura 1s com a perna dobrada.'},
+  desenv:{nome:'Desenvolvimento Halter',musc:'Ombro',sets:3,min:8,max:12,inc:1,dica:'Peso de cada halter. Sentado, desce até a linha da orelha.'},
+  cross:{nome:'Crossover',musc:'Peito (formato)',sets:3,min:12,max:15,inc:2.5,dica:'Polia alta, mãos se encontram na frente do peito. Aperta 1s.'},
+  facepull:{nome:'Face Pull',musc:'Ombro posterior + postura',sets:3,min:12,max:20,inc:2.5,dica:'Corda na altura do rosto, puxa abrindo os cotovelos. Ajuda na cifose.'},
   elev:{nome:'Elevação Lateral',musc:'Ombro (deixa o braço mais largo)',sets:4,min:12,max:20,inc:1,dica:'Peso de cada halter. Sobe até a linha do ombro, sem balançar o tronco.'},
   supino:{nome:'Supino Reto',musc:'Peito',sets:4,min:6,max:10,inc:2.5,dica:'Peso total da barra. Desce até tocar o peito.'},
   incl:{nome:'Supino Inclinado Halter',musc:'Peito superior',sets:3,min:8,max:12,inc:1,dica:'Peso de cada halter. Banco a 30°.'},
@@ -910,11 +914,26 @@ const XLIB={
 
 // ── TREINOS (dow: 1=Seg … 4=Qui) ──
 const XW={
-  A:{dow:1,nome:'Pernas + Ombro + Braços',cor:'var(--orange)',ex:['agach','leg','flexora','elev','ralt','corda'],nota:'Pernas na segunda = recuperadas até o futebol de quinta. Fecha com braço leve.'},
-  B:{dow:2,nome:'Peito + Tríceps',cor:'var(--blue)',ex:['supino','incl','testa','paralela','tpolia','rscott'],nota:'Tríceps é 2/3 do braço: este é o dia que mais aumenta a medida.'},
-  C:{dow:3,nome:'Costas + Bíceps',cor:'var(--green)',ex:['puxada','remada','rdireta','rincl','martelo','frances'],nota:'Costas primeiro, bíceps com tudo depois.'},
-  D:{dow:4,nome:'BRAÇOS',cor:'var(--accent)',ex:['supfech','rdireta','corda','rconc','frances','martelo'],nota:'Faça em <strong>bi-sets</strong>: 1º+2º, 3º+4º, 5º+6º sem descanso entre os dois, 75s depois do par. Treine cedo: à noite tem futebol.'},
+  A:{dow:1,nome:'Pernas + Ombro',cor:'var(--orange)',ex:['agach','leg','flexora','desenv','elev','ralt','corda'],nota:'Os 2 últimos em <strong>bi-set</strong> (um seguido do outro, 60s depois do par).'},
+  B:{dow:2,nome:'Peito + Tríceps',cor:'var(--blue)',ex:['supino','incl','cross','testa','paralela','tpolia'],nota:'Tríceps é 2/3 do braço: este é o dia que mais aumenta a medida.'},
+  C:{dow:3,nome:'Costas + Bíceps',cor:'var(--green)',ex:['puxada','remada','facepull','rdireta','rincl','martelo'],nota:'Costas primeiro, bíceps com tudo depois.'},
+  D:{dow:4,nome:'Braços + Ombro',cor:'var(--accent)',ex:['supfech','rscott','corda','rconc','frances','martelo','elev'],nota:'<strong>Bi-sets</strong>: 1º+2º, 3º+4º, 5º+6º sem descanso entre os dois, 75s depois do par. Treine cedo: à noite tem futebol.'},
 };
+// ── FASES ──
+const XCOMP=['agach','supino','incl','puxada','remada','supfech','desenv'];
+function xWeek(){return Math.max(1,Math.min(13,Math.floor(cToday()/7)+1));}
+function xPhase(){const w=xWeek();
+  if(w<=4)return {n:1,w,t:'Fase 1 · Volume',d:'Faixas normais. Descubra suas cargas e suba quando bater o topo.'};
+  if(w<=8)return {n:2,w,t:'Fase 2 · Mais braço',d:'+1 série em bíceps, tríceps e elevação lateral.'};
+  if(w===9)return {n:3,w,t:'Semana 9 · Deload',d:'Metade das séries, mesmas cargas. Recupere, não pule esta semana.'};
+  return {n:4,w,t:'Fase 3 · Pesado',d:'Compostos com 5–8 reps e mais peso. Braço: drop set na última série.'};}
+function xEff(id){const X=Object.assign({},XLIB[id]),P=xPhase();
+  if(P.n===2&&(X.arm||id==='elev'))X.sets++;
+  if(P.n===3)X.sets=Math.ceil(X.sets/2);
+  if(P.n===4&&XCOMP.includes(id)){X.min=5;X.max=8;}
+  if(P.n===4&&X.arm)X.dica+=' <strong>Última série: drop set.</strong>';
+  return X;}
+
 const XWEEK=[
   {k:'A',ico:'🦵',t:'Pernas'},{k:'B',ico:'💪',t:'Peito+Tri'},{k:'C',ico:'💪',t:'Costas+Bi'},
   {k:'D',ico:'🔥',t:'Braços+⚽'},{k:'R',ico:'😴',t:'Descanso'},{k:'F',ico:'🫁',t:'4×4'},{k:'Z',ico:'🚶',t:'Livre'}];
@@ -960,6 +979,7 @@ function cUpdateStats(){
   document.getElementById('c-dia-atual').textContent=t<0?'—':dAtual;
   document.getElementById('c-pct').textContent=pct+'%';
   document.getElementById('c-prog').style.width=pct+'%';
+  const P=xPhase(),pc=document.getElementById('x-phase-card');if(pc)pc.innerHTML=t<0?'<div class="x_lbl">Começa em 15/12</div>':`<div class="x_lbl">Semana ${P.w} de 13</div><h3>${P.t}</h3><p style="font-size:13px;color:var(--fg2)">${P.d}</p>`;
 }
 
 // ── CALENDÁRIO ──
@@ -1016,7 +1036,7 @@ function cBuildChips(){
 function cSelectDia(k){cDiaAtivo=k;cBuildChips();cBuildTreino(k);}
 
 function xMin(w){ // aquecimento 8 min + ~2,5 min por série (pesado) / ~2 min (braço); bi-set ~1,6 min
-  return Math.round(8+w.ex.reduce((t,id)=>{const X=XLIB[id];const per=w.dow===4?1.6:(X.arm?2:2.5);return t+X.sets*per;},0));
+  return Math.round(8+w.ex.reduce((t,id)=>{const X=xEff(id);const per=w.dow===4?1.6:(X.arm?2:2.5);return t+X.sets*per;},0));
 }
 function cBuildTreino(k){
   const w=XW[k];
@@ -1026,8 +1046,9 @@ function cBuildTreino(k){
   let h=`<div class="x_card" style="border-color:${w.cor}">
     <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:${w.cor}">${C_DIAS_SEMANA[w.dow]}${w.dow===dow?' · hoje':''}</div>
     <h3 style="font-size:1.5rem">${w.nome}</h3>
+    <p style="font-size:12px;font-weight:700;color:var(--acc-fg);margin-bottom:4px">Semana ${xPhase().w}/13 · ${xPhase().t}</p>
     <p style="font-size:13px;color:var(--fg2)">${w.nota}</p>
-    <p style="font-size:12px;color:var(--acc-fg);margin-top:6px;font-weight:600">⏱ ~${xMin(w)} min · ${w.ex.reduce((t,id)=>t+XLIB[id].sets,0)} séries</p>
+    <p style="font-size:12px;color:var(--acc-fg);margin-top:6px;font-weight:600">⏱ ~${xMin(w)} min · ${w.ex.reduce((t,id)=>t+xEff(id).sets,0)} séries</p>
     ${savedToday?'<p style="font-size:12px;color:var(--green);margin-top:6px">✓ Já registrado hoje. Salvar de novo substitui.</p>':''}
   </div>`;
   w.ex.forEach(id=>{h+=xExCard(id,savedToday);});
@@ -1040,7 +1061,7 @@ const xKs=x=>x?(Array.isArray(x.k)?x.k:x.r.map(()=>x.kg)):[];
 const xSetsTxt=x=>{const k=xKs(x);return x.r.map((r,i)=>`${fmtKg(k[i]||0)}×${r}`).join(' · ');};
 
 function xExCard(id,saved){
-  const X=XLIB[id];
+  const X=xEff(id);
   const last=xLastEntry(id,todayKey());
   const cur=saved&&saved.e[id];
   const sug=xLoad[id];
@@ -1093,7 +1114,7 @@ function xSaveTreino(k){
 
   const msgs=[];
   Object.entries(e).forEach(([id,x])=>{
-    const X=XLIB[id];
+    const X=xEff(id);
     const prev=xLastEntry(id,today);
     const full=x.r.length>=X.sets&&x.r.slice(0,X.sets).every(v=>v>=X.max);
     const weak=x.r[0]<X.min;
@@ -1187,13 +1208,13 @@ function xRenderNutri(){
   const p=parseFloat((inp.value||'').replace(',','.'));
   const el=document.getElementById('x-nut-out');
   if(!(p>35&&p<200)){el.innerHTML='<p style="font-size:13px;color:var(--fg2)">Digite seu peso para calcular suas metas.</p>';return;}
-  const kcal=Math.round(p*40/50)*50, prot=Math.round(p*2), base=2900, dif=kcal-base;
+  const kcal=Math.round(p*45/50)*50, prot=Math.round(p*2), base=3250, dif=kcal-base;
   el.innerHTML=`<div class="c_mbar" style="margin-top:0">
       <div class="c_mp">Calorias<span style="color:var(--acc-fg)">${kcal}</span></div>
       <div class="c_mp">Proteína<span style="color:var(--acc-fg)">${prot}g</span></div>
       <div class="c_mp">Ovos/dia<span>6</span></div>
     </div>
-    <p style="font-size:13px;color:var(--fg2);margin-top:8px">O cardápio abaixo dá ~${base} kcal e ~175g de proteína. ${
+    <p style="font-size:13px;color:var(--fg2);margin-top:8px">O cardápio abaixo dá ~${base} kcal e ~180g de proteína. ${
       Math.abs(dif)<150?'Já está na sua meta.':dif>0?`Faltam ~${dif} kcal: some ${Math.ceil(dif/130)} concha(s) de arroz ou ${Math.ceil(dif/90)} colher(es) de pasta de amendoim por dia.`:`Passa ~${-dif} kcal: tire ${Math.ceil(-dif/130)} concha(s) de arroz por dia.`}</p>`;
 }
 function xSaveNutPeso(){const p=parseFloat(document.getElementById('x-nut-peso').value.replace(',','.'));if(p>35&&p<200)ls.set('gx_peso',p);xRenderNutri();}
