@@ -566,7 +566,7 @@ nav::-webkit-scrollbar{display:none;}
     <div class="c_hero">
       <div class="c_hero-meta">
         <span class="c_badge ac">BULKING</span>
-        <span class="c_badge">15 DEZ → 15 MAR</span>
+        <span class="c_badge">14 DEZ → 14 MAR</span>
         <span class="c_badge">ACADEMIA</span>
       </div>
       <h1>Bulking<br>13 Semanas</h1>
@@ -585,7 +585,7 @@ nav::-webkit-scrollbar{display:none;}
       <div class="c_stat"><div class="c_num" id="c-pct">0%</div><div class="c_lbl">Progresso</div></div>
     </div>
     <div class="c_progwrap">
-      <div class="c_proglbl"><span>Início — 15 Dez</span><span>Fim — 15 Mar 2027</span></div>
+      <div class="c_proglbl"><span>Início — 14 Dez</span><span>Fim — 14 Mar 2027</span></div>
       <div class="c_progbar"><div class="c_progfill" id="c-prog" style="width:0%"></div></div>
     </div>
     <div class="x_card" id="x-phase-card"></div>
@@ -614,7 +614,7 @@ nav::-webkit-scrollbar{display:none;}
         <li><strong>Treino de no máximo 1 hora:</strong> 2 min de descanso nos compostos (supino, puxada, agachamento), 60–75s nos de braço. Cada treino mostra o tempo estimado. Não pegue o celular entre as séries.</li>
       </ol>
     </details>
-    <div class="c_aviso"><strong>⚡ Regra do bulking:</strong> ganhe <strong>0,5 a 0,75 kg por semana</strong>. Mais de 1 kg por semana ou cintura subindo mais de 1 cm por semana = é gordura: tire 1 dosador do hipercalórico. Em 3 meses dá para ganhar uns <strong>2 a 4 kg de músculo</strong>. Depois de 15/03: <strong>cutting de 4 a 6 semanas</strong> para tirar o excesso de gordura e aparecer o shape.</div>
+    <div class="c_aviso"><strong>⚡ Regra do bulking:</strong> ganhe <strong>0,5 a 0,75 kg por semana</strong>. Mais de 1 kg por semana ou cintura subindo mais de 1 cm por semana = é gordura: tire 1 dosador do hipercalórico. Em 3 meses dá para ganhar uns <strong>2 a 4 kg de músculo</strong>. Depois de 14/03: <strong>cutting de 4 a 6 semanas</strong> para tirar o excesso de gordura e aparecer o shape.</div>
   </div>
 
   <!-- TREINO -->
@@ -887,10 +887,10 @@ function undoCalTreino(){
 }
 
 // ═══════════════════════════════════════════════════════
-// ACADEMIA — BULKING 13 SEMANAS, FOCO BRAÇOS (15 DEZ → 15 MAR)
+// ACADEMIA — BULKING 13 SEMANAS, FOCO BRAÇOS (14 DEZ → 14 MAR)
 // ═══════════════════════════════════════════════════════
-const C_INICIO=new Date(2026,11,15);
-const C_TOTAL=91; // 15/12 → 15/03 (13 semanas)
+const C_INICIO=new Date(2026,11,14);
+const C_TOTAL=91; // 14/12 → 14/03 (13 semanas)
 const C_DIAS_SEMANA=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 const C_TREINO_DAYS=[1,2,3,4]; // Seg–Qui
 
@@ -1004,16 +1004,16 @@ function cUpdateStats(){
   document.getElementById('c-dia-atual').textContent=t<0?'—':dAtual;
   document.getElementById('c-pct').textContent=pct+'%';
   document.getElementById('c-prog').style.width=pct+'%';
-  const P=xPhase(),pc=document.getElementById('x-phase-card');if(pc)pc.innerHTML=t<0?'<div class="x_lbl">Começa em 15/12</div>':`<div class="x_lbl">Semana ${P.w} de 13</div><h3>${P.t}</h3><p style="font-size:13px;color:var(--fg2)">${P.d}</p>`;
+  const P=xPhase(),pc=document.getElementById('x-phase-card');if(pc)pc.innerHTML=t<0?'<div class="x_lbl">Começa em 14/12</div>':`<div class="x_lbl">Semana ${P.w} de 13</div><h3>${P.t}</h3><p style="font-size:13px;color:var(--fg2)">${P.d}</p>`;
 }
 
 function xRenderGuide(){
   const cur=xPhase();
-  const F=[[1,'Semanas 1–4','15/12 – 11/01','Volume','Faixas normais. Descubra as cargas.'],
-    [2,'Semanas 5–8','12/01 – 08/02','Mais braço','+1 série em bíceps, tríceps e elevação lateral.'],
-    [3,'Semana 9','09/02 – 15/02','Deload','Metade das séries, mesmas cargas.'],
-    [4,'Semanas 10–13','16/02 – 15/03','Pesado','Compostos 5–8 reps. Drop set no braço.'],
-    [5,'Depois','a partir de 16/03','Cutting','4 a 6 semanas para tirar a gordura extra.']];
+  const F=[[1,'Semanas 1–4','14/12 – 10/01','Volume','Faixas normais. Descubra as cargas.'],
+    [2,'Semanas 5–8','11/01 – 07/02','Mais braço','+1 série em bíceps, tríceps e elevação lateral.'],
+    [3,'Semana 9','08/02 – 14/02','Deload','Metade das séries, mesmas cargas.'],
+    [4,'Semanas 10–13','15/02 – 14/03','Pesado','Compostos 5–8 reps. Drop set no braço.'],
+    [5,'Depois','a partir de 15/03','Cutting','4 a 6 semanas para tirar a gordura extra.']];
   document.getElementById('x-guide-phases').innerHTML=F.map(f=>`<div class="x_gph${f[0]===cur.n&&cToday()>=0?' cur':''}"><div><strong>${f[3]}</strong> <span style="color:var(--fg2);font-size:12px">· ${f[1]}</span></div><div style="font-size:12px;color:var(--fg2)">${f[2]} · ${f[4]}</div></div>`).join('');
   const ks=Object.keys(XW).sort((a,b)=>XW[a].dow-XW[b].dow);
   document.getElementById('x-guide-treinos').innerHTML=ks.map(k=>{const w=XW[k];
