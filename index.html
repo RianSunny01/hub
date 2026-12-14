@@ -368,6 +368,16 @@ nav::-webkit-scrollbar{display:none;}
 .x_gday{border-left:3px solid;padding:4px 0 4px 10px;margin-bottom:12px;}
 .x_gex{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--fg2);padding:2px 0;}
 .x_gex span:last-child{font-family:'DM Mono',monospace;white-space:nowrap;}
+.x_phgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px;}
+.x_phgrid figure,.x_phcmp figure{margin:0;cursor:pointer;}
+.x_phgrid img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;display:block;background:var(--bg3);}
+.x_phcmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.x_phcmp img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;display:block;}
+.x_phgrid figcaption,.x_phcmp figcaption{font-size:11px;color:var(--fg2);text-align:center;margin-top:3px;}
+.x_phview{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:500;display:flex;align-items:center;justify-content:center;padding:16px;}
+.x_phview[hidden]{display:none;}
+.x_phbox{max-width:520px;width:100%;color:#fff;}
+.x_phbox img{width:100%;max-height:75vh;object-fit:contain;border-radius:8px;}
 .x_srows{display:flex;flex-direction:column;gap:6px;margin-top:8px;}
 .x_srow{display:flex;align-items:center;gap:6px;}
 .x_sn{font-size:12px;font-weight:700;color:var(--fg2);width:24px;}
@@ -675,25 +685,29 @@ nav::-webkit-scrollbar{display:none;}
     <h2 style="margin-bottom:12px">Progresso</h2>
     <div class="c_stats" id="x-prog-stats"></div>
     <div class="x_card">
-      <div class="x_lbl">Medida do braço (toda segunda, de manhã, antes de treinar)</div>
-      <p style="font-size:12px;color:var(--fg2);margin-bottom:10px">Braço direito, contraído, na parte mais grossa. Mesma fita, mesmo lugar, sempre frio (nunca depois do treino: o pump engana).</p>
+      <div class="x_lbl">📸 Foto da semana (todo domingo)</div>
+      <p style="font-size:12px;color:var(--fg2);margin-bottom:10px">Mesmo lugar, mesma luz, mesma pose: frente com braço contraído e de lado. Assim dá para comparar de verdade.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <label class="accent-btn" style="cursor:pointer">📷 Adicionar foto<input type="file" accept="image/*" id="x-ph-in" hidden onchange="xPhAdd(this)"></label>
+        <input type="date" id="x-ph-date" class="x_inp" style="width:auto">
+      </div>
+      <div id="x-ph-msg" style="font-size:13px;margin-top:6px"></div>
+      <div id="x-ph-cmp"></div>
+      <div id="x-ph-grid" class="x_phgrid"></div>
+      <p style="font-size:11px;color:var(--fg2);margin-top:8px">As fotos ficam salvas só neste celular, dentro do app. Mantenha as originais na galeria também: se você limpar os dados do navegador, elas somem do app.</p>
+    </div>
+    <div class="x_card">
+      <div class="x_lbl">Peso (opcional · domingo de manhã, em jejum)</div>
       <div class="x_row">
-        <label class="x_field">Braço (cm)<input type="number" inputmode="decimal" step="0.1" id="x-braco" class="x_inp"></label>
         <label class="x_field">Peso (kg)<input type="number" inputmode="decimal" step="0.1" id="x-peso" class="x_inp"></label>
       </div>
-      <button class="save-btn" onclick="xSaveBody()">💾 Salvar medida</button>
+      <button class="save-btn" onclick="xSaveBody()">💾 Salvar peso</button>
       <div id="x-body"></div>
     </div>
     <div class="x_lbl" style="margin-top:14px">Carga por exercício</div>
     <div id="x-prog-list"></div>
-    <div class="c_divider"></div>
-    <h3 style="margin-bottom:10px">Fotos</h3>
-    <div class="c_mlist">
-      <div class="c_ms"><div class="c_mdot" style="border-color:var(--accent)">📸</div><div class="c_mi"><h4>Foto inicial</h4><p>25 de Novembro · braço de frente e de lado, contraído e relaxado</p></div></div>
-      <div class="c_ms"><div class="c_mdot">📸</div><div class="c_mi"><h4>Meio do caminho</h4><p>12 de Dezembro · mesma luz, mesmo lugar</p></div></div>
-      <div class="c_ms"><div class="c_mdot">🏆</div><div class="c_mi"><h4>Final</h4><p>1 de Janeiro 2027 · compare com a inicial</p></div></div>
-    </div>
   </div>
+  <div id="x-ph-view" class="x_phview" hidden onclick="if(event.target===this)xPhClose()"></div>
 
   <!-- CALENDÁRIO -->
   <div id="cs-calendario" class="c_section">
@@ -1190,12 +1204,12 @@ function xSpark(vals,marks){
 }
 function xRenderProg(){
   const semana=xLogs.filter(L=>getWeekDays().includes(L.date)).length;
-  const br=xBody.filter(b=>b.braco!=null);
-  const ganho=br.length>=2?br[br.length-1].braco-br[0].braco:null;
+  const ps=xBody.filter(b=>b.peso!=null);
+  const ganho=ps.length>=2?ps[ps.length-1].peso-ps[0].peso:null;
   document.getElementById('x-prog-stats').innerHTML=
     `<div class="c_stat"><div class="c_num">${xLogs.length}</div><div class="c_lbl">Treinos</div></div>
      <div class="c_stat"><div class="c_num">${semana}/4</div><div class="c_lbl">Semana</div></div>
-     <div class="c_stat"><div class="c_num">${ganho==null?'—':(ganho>=0?'+':'')+ganho.toFixed(1)}</div><div class="c_lbl">Braço (cm)</div></div>`;
+     <div class="c_stat"><div class="c_num">${ganho==null?'—':(ganho>=0?'+':'')+ganho.toFixed(1)}</div><div class="c_lbl">Peso (kg)</div></div>`;
   const ids=Object.keys(XLIB).sort((a,b)=>(XLIB[b].arm||0)-(XLIB[a].arm||0));
   let h='';
   ids.forEach(id=>{
@@ -1214,29 +1228,76 @@ function xRenderProg(){
   document.getElementById('x-prog-list').innerHTML=(h||'<div class="empty-state">Salve seu primeiro treino para ver a evolução.</div>')+
     '<p style="font-size:11px;color:var(--fg2);margin-top:4px">Gráfico = carga (kg) por sessão. Ponto amarelo = subiu o peso.</p>';
   xRenderBody();
+  xPhRender();
 }
 function xSaveBody(){
   const peso=parseFloat(document.getElementById('x-peso').value.replace(',','.'));
-  const braco=parseFloat(document.getElementById('x-braco').value.replace(',','.'));
-  if(isNaN(peso)&&isNaN(braco))return;
+  const braco=NaN;
+  if(isNaN(peso))return;
   const today=todayKey();
   xBody=xBody.filter(b=>b.date!==today);
   xBody.push({date:today,peso:isNaN(peso)?null:peso,braco:isNaN(braco)?null:braco});
   xBody.sort((a,b)=>a.date.localeCompare(b.date));
   ls.set('gx_body',xBody);
   if(!isNaN(peso))ls.set('gx_peso',peso);
-  document.getElementById('x-peso').value='';document.getElementById('x-braco').value='';
+  document.getElementById('x-peso').value='';
   xRenderProg();
 }
 function xRenderBody(){
   const el=document.getElementById('x-body');
-  if(!xBody.length){el.innerHTML='<div class="empty-state" style="padding:14px 0">Meça amanhã antes do primeiro treino: é seu ponto de partida.</div>';return;}
+  if(!xBody.length){el.innerHTML='<div class="empty-state" style="padding:14px 0">Sem peso registrado.</div>';return;}
   const br=xBody.filter(b=>b.braco!=null), ps=xBody.filter(b=>b.peso!=null);
   let diff='';
   if(br.length>=2){const d=br[br.length-1].braco-br[0].braco;diff+=`<div style="font-size:13px;margin:8px 0">Braço desde ${dFmt(br[0].date,{day:'2-digit',month:'2-digit'})}: <strong style="color:${d>=0?'var(--green)':'var(--red)'}">${d>=0?'+':''}${d.toFixed(1)} cm</strong></div>`;}
   if(ps.length>=2){const d=ps[ps.length-1].peso-ps[0].peso;diff+=`<div style="font-size:13px;margin:8px 0">Peso: <strong style="color:${d>=0?'var(--green)':'var(--red)'}">${d>=0?'+':''}${d.toFixed(1)} kg</strong></div>`;}
-  el.innerHTML=diff+xSpark(br.map(b=>b.braco))+
+  el.innerHTML=diff+xSpark(ps.map(b=>b.peso))+
     xBody.slice(-6).reverse().map(b=>`<div class="session-item"><span class="sdate">${dFmt(b.date)}</span><span class="sdur">${b.peso!=null?fmtKg(b.peso)+' kg':'—'}${b.braco!=null?' · braço '+fmtKg(b.braco)+' cm':''}</span></div>`).join('');
+}
+
+// ── FOTOS (IndexedDB) ──
+let xPhDB=null,xPhDel=null;
+function xPhOpen(){return new Promise((res,rej)=>{if(xPhDB)return res(xPhDB);
+  try{const r=indexedDB.open('hub_fotos',1);r.onupgradeneeded=()=>r.result.createObjectStore('fotos',{keyPath:'id'});
+  r.onsuccess=()=>{xPhDB=r.result;res(xPhDB);};r.onerror=()=>rej(r.error);}catch(e){rej(e);}});}
+function xPhTx(mode,fn){return xPhOpen().then(db=>new Promise((res,rej)=>{const t=db.transaction('fotos',mode);const st=t.objectStore('fotos');const out=fn(st);t.oncomplete=()=>res(out&&out.result!==undefined?out.result:out);t.onerror=()=>rej(t.error);}));}
+function xPhAll(){return xPhOpen().then(db=>new Promise((res,rej)=>{const r=db.transaction('fotos').objectStore('fotos').getAll();r.onsuccess=()=>res(r.result.sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id));r.onerror=()=>rej(r.error);}));}
+function xLastSunday(){const d=new Date();d.setDate(d.getDate()-d.getDay());return dKey(d);}
+function xPhShrink(file){return new Promise((res,rej)=>{const img=new Image();const u=URL.createObjectURL(file);
+  img.onload=()=>{const M=1280,sc=Math.min(1,M/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(),'image/jpeg',0.82);};
+  img.onerror=()=>{URL.revokeObjectURL(u);rej();};img.src=u;});}
+async function xPhAdd(inp){
+  const f=inp.files&&inp.files[0];inp.value='';if(!f)return;
+  const m=document.getElementById('x-ph-msg');m.textContent='Salvando…';
+  try{const blob=await xPhShrink(f);const date=document.getElementById('x-ph-date').value||todayKey();
+    await xPhTx('readwrite',st=>st.put({id:Date.now(),date,blob}));m.textContent='✅ Foto salva.';xPhRender();}
+  catch(e){m.textContent='❌ Não foi possível salvar a foto neste navegador.';}
+}
+const xPhURLs=[];
+function xPhWeek(date){return Math.floor(cOffsetOf(date)/7)+1;}
+async function xPhRender(){
+  const di=document.getElementById('x-ph-date');if(di&&!di.value)di.value=xLastSunday();
+  let all=[];try{all=await xPhAll();}catch(e){document.getElementById('x-ph-grid').innerHTML='<div class="empty-state">Fotos indisponíveis neste navegador.</div>';return;}
+  xPhURLs.splice(0).forEach(u=>URL.revokeObjectURL(u));
+  const url=p=>{const u=URL.createObjectURL(p.blob);xPhURLs.push(u);return u;};
+  const lbl=p=>{const w=xPhWeek(p.date);return `${dFmt(p.date,{day:'2-digit',month:'2-digit'})}${w<1?' · início':w<=13?' · sem '+w:''}`;};
+  document.getElementById('x-ph-cmp').innerHTML=all.length>=2?`<div class="x_lbl" style="margin:12px 0 6px">Antes × agora</div><div class="x_phcmp">
+    <figure><img src="${url(all[0])}" alt="primeira foto"><figcaption>${lbl(all[0])}</figcaption></figure>
+    <figure><img src="${url(all[all.length-1])}" alt="foto mais recente"><figcaption>${lbl(all[all.length-1])}</figcaption></figure></div>`:'';
+  document.getElementById('x-ph-grid').innerHTML=all.length?all.slice().reverse().map(p=>`<figure onclick="xPhShow(${p.id})"><img src="${url(p)}" alt="foto ${lbl(p)}" loading="lazy"><figcaption>${lbl(p)}</figcaption></figure>`).join(''):'<div class="empty-state" style="padding:14px 0;grid-column:1/-1">Tire a primeira foto hoje: é o seu "antes".</div>';
+}
+async function xPhShow(id){
+  const all=await xPhAll();const p=all.find(x=>x.id===id);if(!p)return;xPhDel=null;
+  const v=document.getElementById('x-ph-view');const u=URL.createObjectURL(p.blob);xPhURLs.push(u);
+  v.innerHTML=`<div class="x_phbox"><img src="${u}" alt="foto"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px">
+    <span style="font-size:13px">${dFmt(p.date)}</span><span style="display:flex;gap:8px"><button class="ghost-btn" id="x-ph-delbtn" onclick="xPhRemove(${id})">🗑 Apagar</button><button class="accent-btn" onclick="xPhClose()">Fechar</button></span></div></div>`;
+  v.hidden=false;
+}
+function xPhClose(){document.getElementById('x-ph-view').hidden=true;}
+async function xPhRemove(id){
+  const b=document.getElementById('x-ph-delbtn');
+  if(xPhDel!==id){xPhDel=id;b.textContent='Toque de novo';b.style.color='var(--red)';return;}
+  await xPhTx('readwrite',st=>st.delete(id));xPhClose();xPhRender();
 }
 
 // ── NUTRIÇÃO (calcula pelo peso) ──
