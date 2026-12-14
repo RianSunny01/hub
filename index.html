@@ -358,6 +358,16 @@ nav::-webkit-scrollbar{display:none;}
 .ox_read{font-size:13px;color:var(--fg);margin-top:6px;padding:6px 8px;background:var(--bg3);border-radius:6px;line-height:1.5;}
 .ox_ta{width:100%;background:var(--bg3);color:var(--fg);border:1px solid var(--border);border-radius:8px;padding:10px;font-size:15px;font-family:inherit;line-height:1.5;margin-top:4px;resize:vertical;}
 .ox_ta:focus{outline:2px solid var(--accent);}
+.x_det summary{cursor:pointer;list-style:none;margin-bottom:0;display:flex;justify-content:space-between;}
+.x_det summary::after{content:'＋';color:var(--fg2);}
+.x_det[open] summary::after{content:'－';}
+.x_det[open] summary{margin-bottom:10px;}
+.x_det summary::-webkit-details-marker{display:none;}
+.x_gph{padding:8px 10px;border-radius:8px;border:1px solid var(--border);margin-bottom:6px;background:var(--bg3);}
+.x_gph.cur{border-color:var(--accent);}
+.x_gday{border-left:3px solid;padding:4px 0 4px 10px;margin-bottom:12px;}
+.x_gex{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--fg2);padding:2px 0;}
+.x_gex span:last-child{font-family:'DM Mono',monospace;white-space:nowrap;}
 .x_srows{display:flex;flex-direction:column;gap:6px;margin-top:8px;}
 .x_srow{display:flex;align-items:center;gap:6px;}
 .x_sn{font-size:12px;font-weight:700;color:var(--fg2);width:24px;}
@@ -565,7 +575,7 @@ nav::-webkit-scrollbar{display:none;}
         <div class="x_lbl">Semana Padrão</div>
         <div id="x-week-grid" class="x_week"></div>
         <div style="display:flex;gap:12px;margin-top:10px;flex-wrap:wrap;font-size:11px;color:var(--fg2)">
-          <span>💪 braço 4×/semana (~20 séries de bíceps e ~21 de tríceps)</span><span>⚽ quinta</span><span>🫁 sábado</span>
+          <span>💪 braço 4×/semana</span><span>⚽ quinta</span><span>🫁 sábado</span>
         </div>
       </div>
     </div>
@@ -578,8 +588,24 @@ nav::-webkit-scrollbar{display:none;}
       <div class="c_proglbl"><span>Início — 15 Dez</span><span>Fim — 15 Mar 2027</span></div>
       <div class="c_progbar"><div class="c_progfill" id="c-prog" style="width:0%"></div></div>
     </div>
-    <div class="x_card">
-      <div class="x_lbl">Como progredir (dupla progressão)</div>
+    <div class="x_card" id="x-phase-card"></div>
+    <details class="x_card x_det" open>
+      <summary class="x_lbl">🗓 Fases do plano</summary>
+      <div id="x-guide-phases"></div>
+    </details>
+    <details class="x_card x_det">
+      <summary class="x_lbl">🏋️ Treinos da semana</summary>
+      <div id="x-guide-treinos"></div>
+    </details>
+    <details class="x_card x_det">
+      <summary class="x_lbl">🥤 Shake Max</summary>
+      <div style="font-size:14px;line-height:1.7">
+        • 5 dosadores Mass Titanium 17500 (160g)<br>• 1 dose 100% Whey Max<br>• 300ml leite integral<br>• 1 banana<br>• 2 colheres de aveia
+        <p style="font-size:13px;color:var(--fg2);margin-top:6px"><strong style="color:var(--fg)">~1.050 kcal · ~50g proteína.</strong> Até 1h depois do treino; na sexta, à tarde. Cardápio completo na aba Nutrição.</p>
+      </div>
+    </details>
+    <details class="x_card x_det">
+      <summary class="x_lbl">📈 Como progredir</summary>
       <ol class="x_rules">
         <li><strong>Cada exercício tem uma faixa</strong> (ex.: 4 × 8–12). Anote o kg e as reps de cada série.</li>
         <li><strong>Bateu o topo da faixa em todas as séries?</strong> O app manda subir o peso no próximo treino.</li>
@@ -587,8 +613,7 @@ nav::-webkit-scrollbar{display:none;}
         <li><strong>Última série de cada exercício de braço vai até a falha.</strong> As outras param 1–2 reps antes.</li>
         <li><strong>Treino de no máximo 1 hora:</strong> 2 min de descanso nos compostos (supino, puxada, agachamento), 60–75s nos de braço. Cada treino mostra o tempo estimado. Não pegue o celular entre as séries.</li>
       </ol>
-    </div>
-    <div class="x_card" id="x-phase-card"></div>
+    </details>
     <div class="c_aviso"><strong>⚡ Regra do bulking:</strong> ganhe <strong>0,5 a 0,75 kg por semana</strong>. Mais de 1 kg por semana ou cintura subindo mais de 1 cm por semana = é gordura: tire 1 dosador do hipercalórico. Em 3 meses dá para ganhar uns <strong>2 a 4 kg de músculo</strong>. Depois de 15/03: <strong>cutting de 4 a 6 semanas</strong> para tirar o excesso de gordura e aparecer o shape.</div>
   </div>
 
@@ -936,7 +961,7 @@ function xEff(id){const X=Object.assign({},XLIB[id]),P=xPhase();
 
 const XWEEK=[
   {k:'B',ico:'💪',t:'Peito+Tri'},{k:'A',ico:'🦵',t:'Pernas'},{k:'C',ico:'💪',t:'Costas+Bi'},
-  {k:'D',ico:'🔥',t:'Braços+⚽'},{k:'R',ico:'😴',t:'Descanso'},{k:'F',ico:'🫁',t:'4×4'},{k:'Z',ico:'🚶',t:'Livre'}];
+  {k:'D',ico:'🔥',t:'Braços+⚽'},{k:'R',ico:'😴',t:'Folga'},{k:'F',ico:'🫁',t:'4×4'},{k:'Z',ico:'🚶',t:'Livre'}];
 
 // ── ESTADO ──
 let xLoad=ls.get('gx_load',{});      // {exId: kg sugerido}
@@ -982,6 +1007,20 @@ function cUpdateStats(){
   const P=xPhase(),pc=document.getElementById('x-phase-card');if(pc)pc.innerHTML=t<0?'<div class="x_lbl">Começa em 15/12</div>':`<div class="x_lbl">Semana ${P.w} de 13</div><h3>${P.t}</h3><p style="font-size:13px;color:var(--fg2)">${P.d}</p>`;
 }
 
+function xRenderGuide(){
+  const cur=xPhase();
+  const F=[[1,'Semanas 1–4','15/12 – 11/01','Volume','Faixas normais. Descubra as cargas.'],
+    [2,'Semanas 5–8','12/01 – 08/02','Mais braço','+1 série em bíceps, tríceps e elevação lateral.'],
+    [3,'Semana 9','09/02 – 15/02','Deload','Metade das séries, mesmas cargas.'],
+    [4,'Semanas 10–13','16/02 – 15/03','Pesado','Compostos 5–8 reps. Drop set no braço.'],
+    [5,'Depois','a partir de 16/03','Cutting','4 a 6 semanas para tirar a gordura extra.']];
+  document.getElementById('x-guide-phases').innerHTML=F.map(f=>`<div class="x_gph${f[0]===cur.n&&cToday()>=0?' cur':''}"><div><strong>${f[3]}</strong> <span style="color:var(--fg2);font-size:12px">· ${f[1]}</span></div><div style="font-size:12px;color:var(--fg2)">${f[2]} · ${f[4]}</div></div>`).join('');
+  const ks=Object.keys(XW).sort((a,b)=>XW[a].dow-XW[b].dow);
+  document.getElementById('x-guide-treinos').innerHTML=ks.map(k=>{const w=XW[k];
+    return `<div class="x_gday" style="border-left-color:${w.cor}"><div style="font-weight:700">${C_DIAS_SEMANA[w.dow]} · ${w.nome}</div>`+
+      w.ex.map(id=>{const X=xEff(id);return `<div class="x_gex"><span>${X.arm?'💪 ':''}${X.nome}</span><span>${X.sets} × ${X.min}–${X.max}</span></div>`;}).join('')+'</div>';}).join('')+
+    '<p style="font-size:12px;color:var(--fg2);margin-top:6px">Séries e reps já ajustadas para a fase atual. Sexta: descanso. Fim de semana: livre.</p>';
+}
 // ── CALENDÁRIO ──
 function cBuildCal(){
   const wrap=document.getElementById('c-cal-wrap');
@@ -1628,6 +1667,7 @@ fxRender();
 oxRender();
 renderChecks();
 xRenderWeek();
+xRenderGuide();
 cUpdateStats();
 cBuildCal();
 cDiaAtivo=xTodayWorkout();
