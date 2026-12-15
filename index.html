@@ -1807,8 +1807,14 @@ const OX_THEMES=[
 ];
 const oxTheme=w=>w&&OX_THEMES.find(t=>t.id===w.th||t.q===w.q);
 function oxNextTheme(){const used=new Set(Object.values(oxW).map(w=>{const t=oxTheme(w);return t&&t.id;}).filter(Boolean));return OX_THEMES.find(t=>!used.has(t.id))||null;}
+// tema não concluído (sábado não marcado) continua na semana seguinte
+function oxPending(k){const ks=Object.keys(oxW).filter(x=>x<k&&!x.includes('~')&&oxW[x].q).sort();const p=ks.length?oxW[ks[ks.length-1]]:null;
+  return p&&!p.done[6]&&!p.carried?p:null;}
 function oxGet(k){if(!oxW[k])oxW[k]={q:'',notes:'',essay:'',done:{}};const w=oxW[k];
-  if(!w.q&&!w.notes&&!w.essay&&k>=oxSun(0)){const t=oxNextTheme();if(t){w.q=t.q;w.th=t.id;}}
+  const blank=!w.notes&&!w.essay&&!Object.values(w.done).some(Boolean);
+  if(blank&&k>=oxSun(0)&&(!w.q||w.auto||w.th==='parabolas')){const p=oxPending(k);
+    if(p){if(w.q!==p.q){w.q=p.q;w.th=p.th||(oxTheme(p)||{}).id||null;w.notes=p.notes;w.essay=p.essay;w.done=Object.assign({},p.done);w.auto=true;p.carried=true;ls.set('ox_weeks',oxW);}}
+    else if(!w.q){const t=oxNextTheme();if(t){w.q=t.q;w.th=t.id;w.auto=true;}}}
   return w;}
 const oxSave=()=>ls.set('ox_weeks',oxW);
 const oxWC=t=>(t.trim().match(/\S+/g)||[]).length;
@@ -1835,7 +1841,7 @@ function oxCopy(){
 }
 function oxTodayLabel(){const i=new Date().getDay();return 'Estudo Oxford: '+OX_DAYS[i].t.toLowerCase();}
 function oxRenderHist(){
-  const ks=Object.keys(oxW).filter(k=>k!==oxSun(0)&&k<=oxSun(0)+'~z'&&oxW[k].q).sort().reverse();
+  const ks=Object.keys(oxW).filter(k=>k!==oxSun(0)&&k<=oxSun(0)+'~z'&&oxW[k].q&&!oxW[k].carried).sort().reverse();
   document.getElementById('ox-hist').innerHTML=ks.length?ks.map(k=>{const w=oxW[k];const n=Object.values(w.done).filter(Boolean).length;
     return `<div class="session-item"><span class="sdate" style="flex:1;min-width:0;padding-right:8px">${dFmt(k.slice(0,10),{day:'2-digit',month:'2-digit'})} · ${fxEsc(w.q)}</span><span class="sdur">${n}/7 · ${oxWC(w.essay)}p</span></div>`;}).join(''):'<div class="empty-state" style="padding:14px 0">Seus ensaios das semanas passadas aparecem aqui.</div>';
 }
