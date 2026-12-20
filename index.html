@@ -450,6 +450,11 @@ nav::-webkit-scrollbar{display:none;}
     <div class="cbox" id="cb-leitura"></div><span class="clabel">20 páginas de leitura (livro)</span>
   </div>
 
+  <div class="sec-lbl">Estudo</div>
+  <div class="check-row" id="cr-estudo" onclick="toggleCheck('estudo')">
+    <div class="cbox" id="cb-estudo"></div><span class="clabel">3h de estudo</span>
+  </div>
+
   <div class="sec-lbl">Oratória</div>
   <div class="check-row" id="cr-voz" onclick="toggleCheck('voz')">
     <div class="cbox" id="cb-voz"></div><span class="clabel">Academia da voz (inclui trava-línguas)</span>
@@ -895,8 +900,8 @@ document.getElementById('today-lbl').textContent =
 // ═══════════════════════════════════════════════════════
 // CHECKLIST
 // ═══════════════════════════════════════════════════════
-const CHECKS = ['oracao','biblia','leitura','voz','missao'];
-const CHECK_NAMES={oracao:'Oração',biblia:'Bíblia',leitura:'Leitura',voz:'Academia da voz',missao:'Missão de oratória'};
+const CHECKS = ['oracao','biblia','leitura','estudo','voz','missao'];
+const CHECK_NAMES={oracao:'Oração',biblia:'Bíblia',leitura:'Leitura',voz:'Academia da voz',missao:'Missão de oratória',estudo:'3h de estudo'};
 let checkData = ls.get('hub_checks',{});
 
 function getCheckToday(){ return checkData[todayKey()]||{}; }
