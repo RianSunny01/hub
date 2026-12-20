@@ -662,11 +662,11 @@ nav::-webkit-scrollbar{display:none;}
     <div class="c_hero">
       <div class="c_hero-meta">
         <span class="c_badge ac">BULKING</span>
-        <span class="c_badge">14 DEZ → 14 MAR</span>
+        <span class="c_badge">20 DEZ → 20 MAR</span>
         <span class="c_badge">EM CASA</span>
       </div>
       <h1>Bulking<br>13 Semanas</h1>
-      <p style="color:var(--fg2);margin-top:8px;font-size:14px;">Em casa: só peso do corpo + barra fixa até 10/01. Depois: halteres e torre.</p>
+      <p style="color:var(--fg2);margin-top:8px;font-size:14px;">Em casa: só peso do corpo + barra fixa. Equipamento só depois de chegar num bom nível.</p>
       <div class="x_card" style="margin-top:14px">
         <div class="x_lbl">Semana Padrão</div>
         <div id="x-week-grid" class="x_week"></div>
@@ -681,7 +681,7 @@ nav::-webkit-scrollbar{display:none;}
       <div class="c_stat"><div class="c_num" id="c-pct">0%</div><div class="c_lbl">Progresso</div></div>
     </div>
     <div class="c_progwrap">
-      <div class="c_proglbl"><span>Início — 14 Dez</span><span>Fim — 14 Mar 2027</span></div>
+      <div class="c_proglbl"><span>Início — 20 Dez</span><span>Fim — 20 Mar 2027</span></div>
       <div class="c_progbar"><div class="c_progfill" id="c-prog" style="width:0%"></div></div>
     </div>
     <div class="x_card" id="x-phase-card"></div>
@@ -710,7 +710,7 @@ nav::-webkit-scrollbar{display:none;}
         <li><strong>Treino de no máximo 1 hora:</strong> 2 min de descanso nos compostos (supino, puxada, agachamento), 60–75s nos de braço. Cada treino mostra o tempo estimado. Não pegue o celular entre as séries.</li>
       </ol>
     </details>
-    <div class="c_aviso"><strong>⚡ Regra do bulking:</strong> ganhe <strong>0,5 a 0,75 kg por semana</strong>. Mais de 1 kg por semana ou cintura subindo mais de 1 cm por semana = é gordura: tire 1 dosador do hipercalórico. Em 3 meses dá para ganhar uns <strong>2 a 4 kg de músculo</strong>. Depois de 14/03: <strong>cutting de 4 a 6 semanas</strong> para tirar o excesso de gordura e aparecer o shape.</div>
+    <div class="c_aviso"><strong>⚡ Regra do bulking:</strong> ganhe <strong>0,5 a 0,75 kg por semana</strong>. Mais de 1 kg por semana ou cintura subindo mais de 1 cm por semana = é gordura: tire 1 dosador do hipercalórico. Em 3 meses dá para ganhar uns <strong>2 a 4 kg de músculo</strong>. Depois de 20/03: <strong>cutting de 4 a 6 semanas</strong> para tirar o excesso de gordura e aparecer o shape.</div>
   </div>
 
   <!-- TREINO -->
@@ -924,6 +924,9 @@ function addWater(){ const n=getW(); if(n<WMAX){setW(n+1);renderWater();} }
 // ═══════════════════════════════════════════════════════
 // CALISTENIA COUNTER (na aba checklist)
 // ═══════════════════════════════════════════════════════
+(function resetTreino(){try{if(localStorage.getItem('reset_treino_20261220'))return;
+  ['gx_logs','gx_load','bw_levels','hub_calcount','cf_days'].forEach(k=>localStorage.removeItem(k));
+  localStorage.setItem('reset_treino_20261220','1');}catch(e){}})();
 let calCount = ls.get('hub_calcount',{total:0,days:[]});
 
 function getWeekDays(){
@@ -987,10 +990,10 @@ function undoCalTreino(){
 }
 
 // ═══════════════════════════════════════════════════════
-// ACADEMIA — BULKING 13 SEMANAS, FOCO BRAÇOS (14 DEZ → 14 MAR)
+// ACADEMIA — BULKING 13 SEMANAS, FOCO BRAÇOS (20 DEZ → 20 MAR)
 // ═══════════════════════════════════════════════════════
-const C_INICIO=new Date(2026,11,14);
-const C_TOTAL=91; // 14/12 → 14/03 (13 semanas)
+const C_INICIO=new Date(2026,11,20);
+const C_TOTAL=91; // 20/12 → 20/03 (13 semanas)
 const C_DIAS_SEMANA=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 const C_TREINO_DAYS=[1,2,3,4]; // Seg–Qui
 
@@ -1038,7 +1041,7 @@ const XLIB={
 };
 
 // ── TREINOS (dow: 1=Seg … 4=Qui) ──
-// ── TREINO PROVISÓRIO: SÓ PESO DO CORPO + BARRA (até 10/01) ──
+// ── TREINO: SÓ PESO DO CORPO + BARRA ──
 const XBW_END='2027-01-10';
 Object.assign(XLIB,{
   bw_push:{nome:'Flexão',musc:'Peito',sets:4,bw:1,lv:[
@@ -1112,10 +1115,10 @@ const xBwL=id=>Math.min(xBwLv[id]||0,XLIB[id].lv.length-1);
 const XCOMP=['agach','supino','incl','puxada','remada','supfech','desenv'];
 function xWeek(){return Math.max(1,Math.min(13,Math.floor(cToday()/7)+1));}
 function xPhase(){const w=xWeek();
-  if(w<=4)return {n:1,w,t:'Fase 1 · Volume',d:'Faixas normais. Descubra suas cargas e suba quando bater o topo.'};
-  if(w<=8)return {n:2,w,t:'Fase 2 · Mais braço',d:'+1 série em bíceps, tríceps e elevação lateral.'};
-  if(w===9)return {n:3,w,t:'Semana 9 · Deload',d:'Metade das séries, mesmas cargas. Recupere, não pule esta semana.'};
-  return {n:4,w,t:'Fase 3 · Pesado',d:'Compostos com 5–8 reps e mais peso. Braço: drop set na última série.'};}
+  if(w<=4)return {n:1,w,t:'Fase 1 · Volume',d:'Descubra seu nível em cada exercício e suba quando bater o topo em todas as séries.'};
+  if(w<=8)return {n:2,w,t:'Fase 2 · Mais braço',d:'+1 série nos exercícios de braço.'};
+  if(w===9)return {n:3,w,t:'Semana 9 · Deload',d:'Metade das séries, mesmo nível. Recupere, não pule esta semana.'};
+  return {n:4,w,t:'Fase 3 · Pesado',d:'Braço: última série até a falha + 10 s de isometria. Se um nível ficar fácil, suba.'};}
 function xEff(id){const X=Object.assign({},XLIB[id]),P=xPhase();
   if(X.bw&&X.lv){const L=X.lv[xBwL(id)];X.min=L[2];X.max=L[3];X.lvName=L[0];X.dica=L[1];}
   if(P.n===2&&(X.arm||id==='elev'))X.sets++;
@@ -1169,22 +1172,22 @@ function cUpdateStats(){
   document.getElementById('c-dia-atual').textContent=t<0?'—':dAtual;
   document.getElementById('c-pct').textContent=pct+'%';
   document.getElementById('c-prog').style.width=pct+'%';
-  const P=xPhase(),pc=document.getElementById('x-phase-card');if(pc)pc.innerHTML=t<0?'<div class="x_lbl">Começa em 14/12</div>':`<div class="x_lbl">Semana ${P.w} de 13</div><h3>${P.t}</h3><p style="font-size:13px;color:var(--fg2)">${P.d}</p>`;
+  const P=xPhase(),pc=document.getElementById('x-phase-card');if(pc)pc.innerHTML=t<0?'<div class="x_lbl">Começa em 20/12</div>':`<div class="x_lbl">Semana ${P.w} de 13</div><h3>${P.t}</h3><p style="font-size:13px;color:var(--fg2)">${P.d}</p>`;
 }
 
 function xRenderGuide(){
   const cur=xPhase();
-  const F=[[1,'Semanas 1–4','14/12 – 10/01','Volume','Faixas normais. Descubra as cargas.'],
-    [2,'Semanas 5–8','11/01 – 07/02','Mais braço','+1 série em bíceps, tríceps e elevação lateral.'],
-    [3,'Semana 9','08/02 – 14/02','Deload','Metade das séries, mesmas cargas.'],
-    [4,'Semanas 10–13','15/02 – 14/03','Pesado','Compostos 5–8 reps. Drop set no braço.'],
-    [5,'Depois','a partir de 15/03','Cutting','4 a 6 semanas para tirar a gordura extra.']];
+  const F=[[1,'Semanas 1–4','20/12 – 16/01','Volume','Descubra seu nível em cada exercício.'],
+    [2,'Semanas 5–8','17/01 – 13/02','Mais braço','+1 série nos exercícios de braço.'],
+    [3,'Semana 9','14/02 – 20/02','Deload','Metade das séries, mesmo nível.'],
+    [4,'Semanas 10–13','21/02 – 20/03','Intenso','Braço até a falha + isometria.'],
+    [5,'Depois','a partir de 21/03','Cutting','4 a 6 semanas para tirar a gordura extra.']];
   document.getElementById('x-guide-phases').innerHTML=F.map(f=>`<div class="x_gph${f[0]===cur.n&&cToday()>=0?' cur':''}"><div><strong>${f[3]}</strong> <span style="color:var(--fg2);font-size:12px">· ${f[1]}</span></div><div style="font-size:12px;color:var(--fg2)">${f[2]} · ${f[4]}</div></div>`).join('');
   const ks=Object.keys(XW).sort((a,b)=>XW[a].dow-XW[b].dow);
   document.getElementById('x-guide-treinos').innerHTML=ks.map(k=>{const w=XW[k];
     return `<div class="x_gday" style="border-left-color:${w.cor}"><div style="font-weight:700">${C_DIAS_SEMANA[w.dow]} · ${w.nome}</div>`+
       w.ex.map(id=>{const X=xEff(id);return `<div class="x_gex"><span>${X.arm?'💪 ':''}${X.nome}${X.lvName?` <em style="font-size:11px">(${X.lvName})</em>`:''}</span><span>${X.pyr?'pirâmide':X.sets+' × '+X.min+'–'+X.max}</span></div>`;}).join('')+'</div>';}).join('')+
-    '<p style="font-size:12px;color:var(--fg2);margin-top:6px">Treino provisório: peso do corpo + barra, até 10/01. Séries ajustadas para a fase atual. Sexta: descanso.</p>';
+    '<p style="font-size:12px;color:var(--fg2);margin-top:6px">Peso do corpo + barra fixa. Séries ajustadas para a fase atual. Sexta: descanso.</p>';
 }
 // ── CALENDÁRIO ──
 function cBuildCal(){
