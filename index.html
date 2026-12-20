@@ -401,6 +401,9 @@ nav::-webkit-scrollbar{display:none;}
 .hc_d.tod{border-color:var(--fg);}
 .hc_d.sel{outline:2px solid var(--fg);}
 .hc_d.fut{opacity:.35;cursor:default;}
+.st_card.cdone{border-color:var(--accent);}
+.st_dot{width:44px;border-radius:8px;}
+.st_dot.wfull{background:var(--accent);border-color:var(--accent);}
 .x_srows{display:flex;flex-direction:column;gap:6px;margin-top:8px;}
 .x_srow{display:flex;align-items:center;gap:6px;}
 .x_sn{font-size:12px;font-weight:700;color:var(--fg2);width:24px;}
@@ -451,8 +454,17 @@ nav::-webkit-scrollbar{display:none;}
   </div>
 
   <div class="sec-lbl">Estudo</div>
-  <div class="check-row" id="cr-estudo" onclick="toggleCheck('estudo')">
-    <div class="cbox" id="cb-estudo"></div><span class="clabel">3h de estudo</span>
+  <div class="water-card st_card" id="cr-estudo">
+    <div class="water-top">
+      <span style="font-size:15px;font-weight:600;">📚 Estudo</span>
+      <span style="font-family:'DM Mono',monospace;font-size:13px;color:var(--fg2)" id="stcount">0 / 3h</span>
+    </div>
+    <div class="water-dots" id="stdots"></div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="accent-btn" id="stbtn" onclick="addStudy(1)">+1h</button>
+      <button class="ghost-btn" onclick="addStudy(-1)" aria-label="desfazer 1h">↺</button>
+      <span id="cb-estudo" hidden></span>
+    </div>
   </div>
 
   <div class="sec-lbl">Oratória</div>
@@ -954,12 +966,26 @@ function toggleCheck(k){
 }
 
 function resetDay(){
+  {const o2=ls.get('hub_study',{});o2[todayKey()]=0;ls.set('hub_study',o2);}
   // sem confirm() — não funciona em artifact
   saveCheckToday({});
   renderChecks();
   ls.set('hub_water',{...ls.get('hub_water',{}), [todayKey()]:0});
-  renderWater();
+  renderWater();renderStudy();
 }
+
+
+// ═══════════════════════════════════════════════════════
+// ESTUDO (3h, botão de 1h)
+// ═══════════════════════════════════════════════════════
+const STMAX=3;
+function getSt(){return (ls.get('hub_study',{})[todayKey()])||0;}
+function addStudy(d){const o=ls.get('hub_study',{});const n=Math.max(0,Math.min(STMAX,(o[todayKey()]||0)+d));o[todayKey()]=n;ls.set('hub_study',o);
+  const t=getCheckToday();t.estudo=n>=STMAX;saveCheckToday(t);renderChecks();renderStudy();}
+function renderStudy(){const n=getSt();
+  document.getElementById('stcount').textContent=`${n}h / ${STMAX}h`;
+  document.getElementById('stdots').innerHTML=Array.from({length:STMAX},(_,i)=>`<div class="wdot st_dot${i<n?' wfull':''}"></div>`).join('');
+  document.getElementById('stbtn').disabled=n>=STMAX;}
 
 // ═══════════════════════════════════════════════════════
 // WATER
@@ -2144,6 +2170,7 @@ tRequestWakeLock();
 
 renderChecks();
 renderWater();
+renderStudy();
 renderCalCount();
 fxRender();
 oxRender();
@@ -2160,7 +2187,7 @@ cBuildTreino(cDiaAtivo);
 xRenderFol();
 
 // ── BACKUP ──
-const BK_KEYS=['or_state','ox_weeks','fx_games','gx_load','gx_logs','gx_body','gx_peso','hub_checks','hub_water','hub_calcount','hub_sessions','cf_checked','cf_days','cf_pull','cx_levels','cx_logs','cx_fol','cx_jogos','cx_body','cx_game'];
+const BK_KEYS=['hub_study','or_state','ox_weeks','fx_games','gx_load','gx_logs','gx_body','gx_peso','hub_checks','hub_water','hub_calcount','hub_sessions','cf_checked','cf_days','cf_pull','cx_levels','cx_logs','cx_fol','cx_jogos','cx_body','cx_game'];
 function bkCopy(){
   const o={};BK_KEYS.forEach(k=>{try{const v=localStorage.getItem(k);if(v!=null)o[k]=v;}catch(e){}});
   const txt=JSON.stringify({hub:1,d:o});
