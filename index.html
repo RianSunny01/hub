@@ -391,6 +391,16 @@ nav::-webkit-scrollbar{display:none;}
 .or_lvl{border-left:4px solid var(--border)}.or_lvl.cur{border-left-color:var(--accent)}.or_lvl.lock{opacity:.55}
 .or_step{display:flex;justify-content:space-between;gap:8px;background:var(--bg3);border-radius:6px;padding:8px 10px;font-size:13px;margin-bottom:4px}
 .or_step.ok{color:var(--acc-fg)}.or_step.nx{outline:1px solid var(--accent)}
+.hc_grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;}
+.hc_h{font-size:10px;color:var(--fg2);text-align:center;font-weight:700;}
+.hc_d{position:relative;border:1px solid var(--border);border-radius:8px;padding:5px 0 4px;background:var(--bg3);color:var(--fg);font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;overflow:hidden;}
+.hc_d::before{content:'';position:absolute;inset:0;background:var(--accent);opacity:calc(var(--a)*.85);}
+.hc_d span,.hc_d b{position:relative;}
+.hc_d span{font-size:11px;font-weight:600;}
+.hc_d b{font-family:'DM Mono',monospace;font-size:10px;font-weight:500;}
+.hc_d.tod{border-color:var(--fg);}
+.hc_d.sel{outline:2px solid var(--fg);}
+.hc_d.fut{opacity:.35;cursor:default;}
 .x_srows{display:flex;flex-direction:column;gap:6px;margin-top:8px;}
 .x_srow{display:flex;align-items:center;gap:6px;}
 .x_sn{font-size:12px;font-weight:700;color:var(--fg2);width:24px;}
@@ -440,14 +450,24 @@ nav::-webkit-scrollbar{display:none;}
     <div class="cbox" id="cb-leitura"></div><span class="clabel">20 páginas de leitura (livro)</span>
   </div>
 
-  <div class="check-row" id="cr-oxford" onclick="toggleCheck('oxford')">
-    <div class="cbox" id="cb-oxford"></div><span class="clabel" id="cl-oxford">Estudo Oxford</span>
-  </div>
+  <div class="sec-lbl">Oratória</div>
   <div class="check-row" id="cr-voz" onclick="toggleCheck('voz')">
     <div class="cbox" id="cb-voz"></div><span class="clabel">Academia da voz (inclui trava-línguas)</span>
   </div>
   <div class="check-row" id="cr-missao" onclick="toggleCheck('missao')">
     <div class="cbox" id="cb-missao"></div><span class="clabel">Missão de oratória do dia</span>
+  </div>
+
+  <div class="sec-lbl">Histórico do checklist</div>
+  <div class="x_card">
+    <div class="c_stats" id="hc-stats" style="margin-top:0"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin:4px 0 8px">
+      <button class="small-btn" onclick="hcShift(-1)" aria-label="mês anterior">‹</button>
+      <strong id="hc-month" style="font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:.04em"></strong>
+      <button class="small-btn" onclick="hcShift(1)" aria-label="próximo mês">›</button>
+    </div>
+    <div class="hc_grid" id="hc-grid"></div>
+    <div id="hc-det" style="font-size:13px;margin-top:10px"></div>
   </div>
 
   <div class="sec-lbl">Água — 3L</div>
@@ -875,12 +895,44 @@ document.getElementById('today-lbl').textContent =
 // ═══════════════════════════════════════════════════════
 // CHECKLIST
 // ═══════════════════════════════════════════════════════
-const CHECKS = ['oracao','biblia','leitura','oxford','voz','missao'];
+const CHECKS = ['oracao','biblia','leitura','voz','missao'];
+const CHECK_NAMES={oracao:'Oração',biblia:'Bíblia',leitura:'Leitura',voz:'Academia da voz',missao:'Missão de oratória'};
 let checkData = ls.get('hub_checks',{});
 
 function getCheckToday(){ return checkData[todayKey()]||{}; }
 function saveCheckToday(d){ checkData[todayKey()]=d; ls.set('hub_checks',checkData); }
 
+
+// ── HISTÓRICO DO CHECKLIST ──
+let hcOff=0,hcSel=null;
+function hcCount(k){const d=checkData[k]||{};return CHECKS.filter(c=>d[c]).length;}
+function hcAvg(n){let t=0;const d=new Date();for(let i=0;i<n;i++){const x=new Date(d);x.setDate(d.getDate()-i);t+=hcCount(dKey2(x));}return t/(n*CHECKS.length);}
+function dKey2(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+function hcStreak(){let n=0;const d=new Date();if(hcCount(dKey2(d))<CHECKS.length)d.setDate(d.getDate()-1);
+  while(hcCount(dKey2(d))===CHECKS.length){n++;d.setDate(d.getDate()-1);}return n;}
+function hcShift(x){hcOff=Math.min(0,hcOff+x);hcSel=null;renderHC();}
+function hcPick(k){hcSel=hcSel===k?null:k;renderHC();}
+function renderHC(){
+  const N=CHECKS.length,today=todayKey();
+  document.getElementById('hc-stats').innerHTML=
+    `<div class="c_stat"><div class="c_num">${hcCount(today)}/${N}</div><div class="c_lbl">Hoje</div></div>
+     <div class="c_stat"><div class="c_num">${Math.round(hcAvg(7)*100)}%</div><div class="c_lbl">Média 7 dias</div></div>
+     <div class="c_stat"><div class="c_num">${hcStreak()}</div><div class="c_lbl">Dias ${N}/${N} seguidos</div></div>`;
+  const base=new Date();base.setDate(1);base.setMonth(base.getMonth()+hcOff);
+  const y=base.getFullYear(),m=base.getMonth(),dim=new Date(y,m+1,0).getDate();
+  document.getElementById('hc-month').textContent=base.toLocaleDateString('pt-BR',{month:'long',year:'numeric'}).toUpperCase();
+  let h=['D','S','T','Q','Q','S','S'].map(x=>`<div class="hc_h">${x}</div>`).join('')+'<div></div>'.repeat(new Date(y,m,1).getDay());
+  let tot=0,days=0;
+  for(let d=1;d<=dim;d++){const k=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;const c=hcCount(k),fut=k>today;
+    if(!fut){tot+=c;days++;}
+    const a=fut?0:c/N;
+    h+=`<button class="hc_d${k===today?' tod':''}${k===hcSel?' sel':''}${fut?' fut':''}" ${fut?'disabled':`onclick="hcPick('${k}')"`} style="--a:${a};${a>.5?'color:#000':''}"><span>${d}</span><b>${fut?'':c+'/'+N}</b></button>`;}
+  document.getElementById('hc-grid').innerHTML=h;
+  const mm=days?Math.round(tot/(days*N)*100):0;
+  let det=`<div style="color:var(--fg2)">Média do mês: <strong style="color:var(--fg)">${mm}%</strong> · ${tot} de ${days*N} itens. Toque num dia para ver o que foi feito.</div>`;
+  if(hcSel){const d=checkData[hcSel]||{};det=`<div style="margin-bottom:4px"><strong>${dFmt(hcSel,{weekday:'long',day:'2-digit',month:'2-digit'})}</strong> · ${hcCount(hcSel)}/${N}</div>`+CHECKS.map(c=>`<div style="color:${d[c]?'var(--green)':'var(--fg2)'}">${d[c]?'✓':'✗'} ${CHECK_NAMES[c]}</div>`).join('');}
+  document.getElementById('hc-det').innerHTML=det;
+}
 function renderChecks(){
   const t=getCheckToday();
   CHECKS.forEach(k=>{
@@ -888,7 +940,7 @@ function renderChecks(){
     document.getElementById('cr-'+k).classList.toggle('cdone',done);
     document.getElementById('cb-'+k).textContent=done?'✓':'';
   });
-  const ol=document.getElementById('cl-oxford');if(ol&&typeof oxTodayLabel==='function')ol.textContent=oxTodayLabel();
+  if(document.getElementById('hc-grid'))renderHC();
 }
 
 function toggleCheck(k){
