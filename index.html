@@ -381,6 +381,16 @@ nav::-webkit-scrollbar{display:none;}
 .x_phview[hidden]{display:none;}
 .x_phbox{max-width:520px;width:100%;color:#fff;}
 .x_phbox img{width:100%;max-height:75vh;object-fit:contain;border-radius:8px;}
+.or_sec{display:none}.or_sec.on{display:block}
+.goal{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--border);font-size:13.5px;cursor:pointer;}
+.goal:first-child{border-top:none}
+.goal .cbox{width:20px;height:20px;font-size:12px}
+.goal.ok .cbox{background:var(--accent);border-color:var(--accent);color:#000}
+.goal.ok span{color:var(--fg2);text-decoration:line-through}
+.or_meta{font-family:'DM Mono',monospace;font-size:11px;color:var(--acc-fg);margin-left:auto;white-space:nowrap;padding-left:6px}
+.or_lvl{border-left:4px solid var(--border)}.or_lvl.cur{border-left-color:var(--accent)}.or_lvl.lock{opacity:.55}
+.or_step{display:flex;justify-content:space-between;gap:8px;background:var(--bg3);border-radius:6px;padding:8px 10px;font-size:13px;margin-bottom:4px}
+.or_step.ok{color:var(--acc-fg)}.or_step.nx{outline:1px solid var(--accent)}
 .x_srows{display:flex;flex-direction:column;gap:6px;margin-top:8px;}
 .x_srow{display:flex;align-items:center;gap:6px;}
 .x_sn{font-size:12px;font-weight:700;color:var(--fg2);width:24px;}
@@ -407,6 +417,7 @@ nav::-webkit-scrollbar{display:none;}
 <nav>
   <button class="htab active" onclick="showHub('checklist',this)">☑️ Checklist</button>
   <button class="htab" onclick="showHub('ox',this)">📖 Oxford</button>
+  <button class="htab" onclick="showHub('or',this)">🎤 Oratória</button>
   <button class="htab" onclick="showHub('fut',this)">⚽ Futebol</button>
   <button class="htab" onclick="showHub('cal',this)">💪 Treino</button>
 </nav>
@@ -432,8 +443,11 @@ nav::-webkit-scrollbar{display:none;}
   <div class="check-row" id="cr-oxford" onclick="toggleCheck('oxford')">
     <div class="cbox" id="cb-oxford"></div><span class="clabel" id="cl-oxford">Estudo Oxford</span>
   </div>
-  <div class="check-row" id="cr-trava" onclick="toggleCheck('trava')">
-    <div class="cbox" id="cb-trava"></div><span class="clabel">Trava-línguas</span>
+  <div class="check-row" id="cr-voz" onclick="toggleCheck('voz')">
+    <div class="cbox" id="cb-voz"></div><span class="clabel">Academia da voz (inclui trava-línguas)</span>
+  </div>
+  <div class="check-row" id="cr-missao" onclick="toggleCheck('missao')">
+    <div class="cbox" id="cb-missao"></div><span class="clabel">Missão de oratória do dia</span>
   </div>
 
   <div class="sec-lbl">Água — 3L</div>
@@ -563,6 +577,72 @@ nav::-webkit-scrollbar{display:none;}
 
   <div class="x_lbl" style="margin-top:14px">Semanas anteriores</div>
   <div id="ox-hist"></div>
+</div>
+
+<!-- ══════════════════ ORATÓRIA ══════════════════ -->
+<div id="hpage-or" class="hpage">
+  <h2 style="margin-bottom:4px">Trilha do Orador</h2>
+  <p style="color:var(--fg2);font-size:13px">4 níveis em 12 meses. Você só sobe de nível quando passa na prova.</p>
+  <div class="c_stats" id="or-stats"></div>
+  <div class="c_nav" style="margin-bottom:6px">
+    <button class="c_tab active" onclick="orTab('hoje',this)">Hoje</button>
+    <button class="c_tab" onclick="orTab('niveis',this)">Níveis e metas</button>
+    <button class="c_tab" onclick="orTab('grav',this)">Gravações</button>
+    <button class="c_tab" onclick="orTab('escada',this)">Escada</button>
+    <button class="c_tab" onclick="orTab('cola',this)">Cola</button>
+  </div>
+
+  <div class="or_sec on" id="or-hoje">
+    <div class="x_lbl" style="margin-top:12px">Academia da voz · ~10 min</div>
+    <div class="x_card" id="or-voz"></div>
+    <div class="x_lbl" style="margin-top:14px">Missão de hoje</div>
+    <div id="or-missao"></div>
+    <details class="x_card x_det"><summary class="x_lbl">🗓 Plano de 30 dias (nível 1)</summary><div id="or-30"></div></details>
+  </div>
+
+  <div class="or_sec" id="or-niveis"><div id="or-niv" style="margin-top:12px"></div></div>
+
+  <div class="or_sec" id="or-grav">
+    <div class="x_card" style="margin-top:12px">
+      <div class="x_lbl">Nova gravação</div>
+      <p style="font-size:13px;color:var(--fg2);margin-bottom:8px">Grave 2 min sobre qualquer tema. Assista <strong style="color:var(--fg)">sem som</strong> (corpo) e depois <strong style="color:var(--fg)">só o áudio</strong> (voz). Dê as notas de 0 a 10:</p>
+      <div id="or-rub"></div>
+      <div class="x_row" style="margin-top:8px">
+        <label class="x_field">Duração (min)<input type="number" inputmode="decimal" step="0.5" id="or-dur" class="x_inp" value="2"></label>
+        <label class="x_field">Vícios ("é", "né", "tipo")<input type="number" inputmode="numeric" id="or-vic" class="x_inp"></label>
+      </div>
+      <label class="x_field" style="margin-top:8px">1 coisa a melhorar<input type="text" id="or-obs" class="x_inp" style="text-align:left;font-family:inherit;font-size:14px"></label>
+      <button class="save-btn" onclick="orSaveGrav()">💾 Salvar gravação</button>
+      <div id="or-gmsg" style="font-size:13px;margin-top:6px"></div>
+    </div>
+    <div class="x_card"><div class="x_lbl">Evolução</div><div id="or-ghist"></div></div>
+  </div>
+
+  <div class="or_sec" id="or-escada">
+    <p style="color:var(--fg2);font-size:13px;margin:12px 0 8px">O medo só cede com exposição repetida. Depois de cada degrau, anote "falei e não morri" e o nervosismo de 0 a 10. Suba quando o nervosismo cair no mesmo degrau.</p>
+    <div class="x_card"><div id="or-ladder"></div></div>
+    <div class="x_card">
+      <div class="x_lbl">Registrar exposição</div>
+      <label class="x_field">Degrau<select id="or-deg" class="x_inp" style="width:100%;text-align:left;font-family:inherit;font-size:14px"></select></label>
+      <div class="x_row" style="margin-top:8px">
+        <label class="x_field">Nervosismo antes (0–10)<input type="number" inputmode="numeric" min="0" max="10" id="or-na" class="x_inp"></label>
+        <label class="x_field">Depois (0–10)<input type="number" inputmode="numeric" min="0" max="10" id="or-nd" class="x_inp"></label>
+      </div>
+      <label class="x_field" style="margin-top:8px">1 coisa a melhorar<input type="text" id="or-eobs" class="x_inp" style="text-align:left;font-family:inherit;font-size:14px"></label>
+      <button class="save-btn" onclick="orSaveExp()">✅ Falei e não morri</button>
+      <div id="or-ehist" style="margin-top:8px"></div>
+    </div>
+  </div>
+
+  <div class="or_sec" id="or-cola">
+    <div class="x_card" style="margin-top:12px"><div class="x_lbl">5 regras de ouro</div>
+      <ol class="x_rules"><li><strong>Nunca negue palco:</strong> primeiro diga sim, depois se prepare.</li><li><strong>Troque o vício pela pausa.</strong></li><li><strong>Diga primeiro o mais importante:</strong> "o meu ponto é esse".</li><li><strong>Conecte antes de convencer:</strong> conhecem → gostam → confiam → compram.</li><li><strong>A voz prende pela mudança:</strong> varie volume, velocidade e tom.</li></ol></div>
+    <div class="x_card"><div class="x_lbl">Estruturas para decorar</div>
+      <p style="font-size:13.5px;line-height:1.8"><strong>Improviso:</strong> O quê? → E daí? → E agora?<br><strong>Defender ideia:</strong> afirmação → por que é verdade → por que importa → por que é o mais importante (teste com R.I.P.: Relevância, Impacto, Plausibilidade)<br><strong>Explicar algo:</strong> 2–3 pontos, enumerados e sinalizados<br><strong>Se apresentar:</strong> nome + como ajuda + 3 linhas de autoridade (30 s)<br><strong>História:</strong> W: queda → subida → queda → superação. Cicatriz, não ferida aberta<br><strong>Palestra:</strong> pré-intro → introdução → preparo → desenvolvimento → conclusão. Nunca "é isso"</p></div>
+    <div class="x_card"><div class="x_lbl">Deu branco?</div><p style="font-size:13.5px">Não peça desculpas nem anuncie. Valorize o ponto → pergunte à plateia → pegue o nome de quem respondeu → siga dali. Voz falhou: "estou emocionado". Olhe para os rostos atentos.</p></div>
+    <div class="x_card"><div class="x_lbl">Rotina pré-fala</div><p style="font-size:13.5px">Chegar cedo e testar tudo · 15 min sem celular · caretas + soltar o corpo · respiração 4-4-4 ×10 · visualizar dando certo · "Rian, você consegue" · contar 1-2-3 e ir.</p></div>
+    <div class="x_card"><div class="x_lbl">Cuidado (a pesquisa não confirma)</div><p style="font-size:13px;color:var(--fg2)">"55% corpo, 38% voz, 7% palavras" só vale para sentimentos · power pose não muda hormônios · hábito não se forma em 21 dias (média 66) · "80% das decisões são emoção" não tem fonte.</p></div>
+  </div>
 </div>
 
 <!-- ══════════════════ CALISTENIA ══════════════════ -->
@@ -795,7 +875,7 @@ document.getElementById('today-lbl').textContent =
 // ═══════════════════════════════════════════════════════
 // CHECKLIST
 // ═══════════════════════════════════════════════════════
-const CHECKS = ['oracao','biblia','leitura','oxford','trava'];
+const CHECKS = ['oracao','biblia','leitura','oxford','voz','missao'];
 let checkData = ls.get('hub_checks',{});
 
 function getCheckToday(){ return checkData[todayKey()]||{}; }
@@ -1868,6 +1948,107 @@ function oxRender(){
 }
 
 // ═══════════════════════════════════════════════════════
+// ORATÓRIA — Trilha do Orador
+// ═══════════════════════════════════════════════════════
+const OR_VOZ=[['10×','Respirações diafragmáticas: a barriga enche, o ombro não sobe'],['10 voltas','Língua passando sobre os dentes, de boca fechada (5 para cada lado)'],['2 + 1','Contar de 1 a 12 e os meses: 2 vezes com a caneta entre os dentes (sem morder), 1 vez sem'],['3 leituras','A mesma página em voz alta, boca exagerada: devagar, normal e rápido'],['3 frases','Trava-línguas: cada um 1× devagar e 3× rápido, sem travar'],['1','Palavra nova anotada no caderninho, com o significado']];
+const OR_30=[
+ ['Confiança','Vídeo marco zero (1–2 min: quem você é, o que faz, sua história). Não assista ainda. E diga no espelho: "Eu nunca nego palco".'],
+ ['Confiança','Assista o marco zero só no áudio (conte vícios/min, meta ≤ 5) e depois no mudo (postura). Escolha 1 vício para caçar.'],
+ ['Confiança','Dê nota 0–10 nos 5 bloqueios: agradador, perfeccionista, comparador, simplório, escasso. Comece 21 frases "Eu sou…" no espelho (por 7 dias).'],
+ ['Confiança','Fale 1 min sobre o seu dia trocando cada vício por 1 s de silêncio. Marque os vícios nos seus 5 últimos áudios de WhatsApp.'],
+ ['Confiança','2 min falando em pé, sem balançar. Leia 1 parágrafo variando só o volume, depois só a velocidade, depois só o tom.'],
+ ['Confiança','Grave 3 min olhando só para a lente e conte quantas vezes desviou. Caretas exageradas antes.'],
+ ['Confiança','DEGRAU 1: um story falando, sem regravar.'],
+ ['Clareza','Explique o seu trabalho em 30 s e depois em 15 s. Depois do jeito que uma criança de 12 anos entenderia.'],
+ ['Clareza','Antes de uma conversa importante, defina: o que quero que saibam, sintam e façam. Abra com "são 3 pontos" e feche com "vimos A, B e C".'],
+ ['Clareza','Pegue uma fala sua e marque em 3 cores: confiança (ethos), emoção (pathos), lógica (logos). Complete o que faltou.'],
+ ['Conexão','Rapport: use o nome de todo atendente, repare na cor dos olhos das pessoas e sorria para 5 desconhecidos.'],
+ ['Conexão','24 h sem criticar, julgar ou reclamar. Faça 1 reconhecimento sincero e específico a alguém.'],
+ ['Conexão','Escuta ativa: numa conversa, diga "deixa eu ver se entendi…" e resuma. Antes de responder a um desabafo: solução ou ombro?'],
+ ['Improviso','1 min do jogo do "nome errado" (aponte objetos e diga um nome errado rápido). Depois 3 temas de 1 min com O quê? E daí? E agora?'],
+ ['Histórias','Monte o arsenal de histórias: pelo menos 5, cada uma com um nome curto e a moral.'],
+ ['Histórias','Escreva suas 2 viradas de chave no formato W (queda → subida → queda → superação), com 1 diálogo e 1 suspense.'],
+ ['Histórias','Conte a mesma história para 3 pessoas e anote como reagiram. Ajuste.'],
+ ['Persuasão','Cace os gatilhos mentais numa propaganda ou oferta. Use "porque…" em todo pedido do dia.'],
+ ['Argumento','Defenda uma opinião sua em 4 partes: afirmação → por que é verdade → por que importa → por que é o mais importante. Passe 3 opiniões no R.I.P.'],
+ ['Argumento','Cace 5 falácias num debate ou vídeo. Antes de opinar sobre algo, liste 3 argumentos de cada lado.'],
+ ['Exposição','DEGRAU 2: puxe conversa com 1 desconhecido (regra dos 3 s + pergunta aberta). Decore seu comercial de 30 s.'],
+ ['Palestra','Mapa de legitimidade: sua história → 3 coisas que você pode ensinar → 1 tema principal. 20 min de ideias no papel, sem IA.'],
+ ['Palestra','Roteiro de uma fala de 10 min em 5 partes, com 3 opções de abertura forte.'],
+ ['Palestra','Ensaie com cronômetro para 9 min (90%). Peça a alguém para avisar "faltam 2 min" e treine cortar sem anunciar.'],
+ ['Venda','Técnica da mão: escreva 2–3 respostas para cada objeção (por que para mim, por que agora, por que confiar, e se não der certo, por que vale o preço).'],
+ ['Venda','Grave o pitch de uma ideia sua. Assista: você parece acreditar? Você compraria?'],
+ ['Vídeo','Escreva 5 aberturas de 3 s. Grave um vídeo de até 1 min: abertura forte → isca → conteúdo → chamada para ação.'],
+ ['Modelagem','Folha dividida: assista a um grande comunicador e anote conteúdo de um lado e forma do outro. Liste 10 técnicas de forma.'],
+ ['Exposição','Rotina pré-fala completa + DEGRAU 3: fala de 10 min para alguém, com encerramento escrito (história + agradecimento + frase de efeito + chamada). Nunca "é isso".'],
+ ['Fechamento','Vídeo final de ~5 min sem edição. Assista junto com o marco zero e anote 3 diferenças. Faça a prova do nível 1.']];
+const OR_NIV=[
+ {t:'Destravar',p:'Mês 1 · plano de 30 dias do curso',g:[['Vídeo marco zero gravado',''],['Academia da voz em 20 dos 30 dias','20/30'],['Vícios ≤ 5 por minuto numa gravação','≤5/min'],['Arsenal com 5 histórias','5'],['3 degraus da escada feitos','3'],['21 frases "Eu sou…" por 7 dias','7 dias']],gate:'Vídeo de 5 min sem edição, comparado ao marco zero, com nota média ≥ 5.'},
+ {t:'Clareza e estrutura',p:'Meses 2–3',g:[['Vícios ≤ 3 por minuto','≤3/min'],['20 improvisos de 1 min com O quê/E daí/E agora, gravados','20'],['Explicar algo da subestação ao supervisor em 2 min, com 2–3 pontos','3×'],['Comercial de 30 s decorado e usado em 3 conversas','3'],['Defender o ensaio do Oxford em voz alta, gravado','4'],['Arsenal com 15 histórias','15'],['Gravação + avaliação toda semana','8']],gate:'Apresentação de 5 min sem slide para 1 pessoa, que te dá feedback. Nota média ≥ 6.'},
+ {t:'Conexão e argumento',p:'Meses 4–6',g:[['10 falas para um grupo real de 3+ pessoas (igreja, célula, trabalho, família)','10'],['1 treino de argumentos de 15 min por semana','12'],['Feedback sanduíche usado 5 vezes','5'],['Entrar num grupo de oratória ou debate (ex.: clube Toastmasters)','1'],['Pitch de uma ideia gravado e revisado','1'],['3 livros ensinados a alguém (método LER)','3']],gate:'Palestra de 10 min em 5 partes para 5+ pessoas reais. Nota média ≥ 7.'},
+ {t:'Palco e autoridade',p:'Meses 7–12',g:[['1 fala pública por mês (gratuita vale)','6'],['Palestra principal de 20 min montada pelo mapa de legitimidade','1'],['Vícios ≤ 2 por minuto','≤2/min'],['Lidar com 1 pergunta difícil ou opositor sem travar','1'],['Feedback de 3 pessoas que falam melhor que você','3'],['Vídeo de 5 min comparado ao marco zero','1']],gate:'Palestra de 20 min para 20+ pessoas.'}];
+const OR_ESC=['Story falando, sem regravar','Puxar conversa com 1 desconhecido (regra dos 3 s)','Fazer 1 pergunta em público (evento, aula, culto)','Fala curta no trabalho ou numa reunião','Contar uma história para 3+ pessoas','Fala de 10 min para alguém','Fala para grupo de 5+','Live ou vídeo público','Palestra para 20+'];
+const OR_RUB=['Clareza (estrutura, ponto principal primeiro)','Voz (volume, velocidade, tom variando)','Corpo (postura, gestos, olhar na lente)','Conexão (energia, fala com quem ouve)','Fechamento (final forte, sem "é isso")'];
+let orS=ls.get('or_state',{lvl:0,goals:{},days:{},voz:{},grav:[],exp:[]});
+const orSave=()=>ls.set('or_state',orS);
+function orTab(id,b){document.querySelectorAll('.or_sec').forEach(s=>s.classList.remove('on'));document.getElementById('or-'+id).classList.add('on');b.parentElement.querySelectorAll('.c_tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');}
+function orVozToday(){return orS.voz[todayKey()]||{};}
+function orVozToggle(i){const t=todayKey();const v=orS.voz[t]||{};v[i]=!v[i];orS.voz[t]=v;orSave();
+  const all=OR_VOZ.every((_,j)=>v[j]);const c=getCheckToday();if(c.voz!==all){c.voz=all;saveCheckToday(c);renderChecks();}orRender();}
+function orNextDay(){for(let i=0;i<30;i++)if(!orS.days[i])return i;return 30;}
+function orDayToggle(i){if(orS.days[i])delete orS.days[i];else orS.days[i]=todayKey();orSave();
+  const c=getCheckToday();c.missao=Object.values(orS.days).includes(todayKey());saveCheckToday(c);renderChecks();orRender();}
+function orGoal(l,g){const k=l+'_'+g;orS.goals[k]=!orS.goals[k];orSave();orRender();}
+let orUpArm=false;
+function orLevelUp(){if(!orUpArm){orUpArm=true;document.getElementById('or-up').textContent='Toque de novo para confirmar que passou na prova';return;}
+  orUpArm=false;orS.lvl=Math.min(3,orS.lvl+1);orSave();orRender();}
+function orSaveGrav(){
+  const n=OR_RUB.map((_,i)=>+document.getElementById('or-r'+i).value);
+  const dur=parseFloat(document.getElementById('or-dur').value.replace(',','.'))||0;
+  const vicRaw=document.getElementById('or-vic').value;const vic=vicRaw===''?null:+vicRaw;
+  const vpm=vic!=null&&dur>0?Math.round(vic/dur*10)/10:null;
+  orS.grav.push({date:todayKey(),n,vpm,obs:document.getElementById('or-obs').value.trim()});orSave();
+  document.getElementById('or-vic').value='';document.getElementById('or-obs').value='';
+  const media=(n.reduce((a,b)=>a+b,0)/n.length).toFixed(1);
+  document.getElementById('or-gmsg').textContent=`✅ Salvo. Média ${media.replace('.',',')}${vpm!=null?` · ${String(vpm).replace('.',',')} vícios/min`:''}.`;
+  orRender();}
+function orSaveExp(){const d=+document.getElementById('or-deg').value;const a=document.getElementById('or-na').value,b=document.getElementById('or-nd').value;
+  orS.exp.push({date:todayKey(),d,a:a===''?null:+a,b:b===''?null:+b,obs:document.getElementById('or-eobs').value.trim()});orSave();
+  ['or-na','or-nd','or-eobs'].forEach(id=>document.getElementById(id).value='');orRender();}
+function orRender(){
+  const v=orVozToday(), nd=orNextDay(), L=orS.lvl;
+  const vg=orS.grav.filter(g=>g.vpm!=null);const lastV=vg.length?vg[vg.length-1].vpm:null;
+  document.getElementById('or-stats').innerHTML=`<div class="c_stat"><div class="c_num">${L+1}</div><div class="c_lbl">Nível</div></div>
+    <div class="c_stat"><div class="c_num">${orS.exp.length}</div><div class="c_lbl">Exposições</div></div>
+    <div class="c_stat"><div class="c_num">${lastV==null?'—':String(lastV).replace('.',',')}</div><div class="c_lbl">Vícios/min</div></div>`;
+  document.getElementById('or-voz').innerHTML=OR_VOZ.map((x,i)=>`<div class="goal${v[i]?' ok':''}" onclick="orVozToggle(${i})"><div class="cbox">${v[i]?'✓':''}</div><span>${x[1]}</span><b class="or_meta">${x[0]}</b></div>`).join('');
+  const doneToday=Object.entries(orS.days).filter(([,d])=>d===todayKey()).map(([i])=>+i);
+  let m='';
+  if(L===0&&nd<30){const d=OR_30[nd];m=`<div class="x_card" style="border-color:var(--accent)"><div class="x_lbl">Nível 1 · Dia ${nd+1} de 30 · ${d[0]}</div><p style="font-size:14px">${d[1]}</p><button class="save-btn" onclick="orDayToggle(${nd})">✓ Feito</button></div>`;}
+  else if(L===0){m='<div class="x_card"><p style="font-size:14px">30 dias concluídos. Faça a prova do nível 1 (aba Níveis e metas).</p></div>';}
+  else{m=`<div class="x_card" style="border-color:var(--accent)"><div class="x_lbl">Nível ${L+1} · ${OR_NIV[L].t}</div><p style="font-size:14px">Escolha uma meta do nível em <strong>Níveis e metas</strong> e trabalhe nela hoje. Grave e avalie 1 vez por semana.</p></div>`;}
+  if(doneToday.length)m+=`<p style="font-size:12px;color:var(--green);margin:-4px 0 8px">✓ Hoje você fez: dia ${doneToday.map(i=>i+1).join(', ')}</p>`;
+  document.getElementById('or-missao').innerHTML=m;
+  document.getElementById('or-30').innerHTML=OR_30.map((d,i)=>`<div class="goal${orS.days[i]?' ok':''}" onclick="orDayToggle(${i})"><div class="cbox">${orS.days[i]?'✓':''}</div><span><strong style="color:var(--acc-fg);font-family:'DM Mono',monospace;font-size:12px">D${i+1}</strong> ${d[1]}</span></div>`).join('');
+  document.getElementById('or-niv').innerHTML=OR_NIV.map((l,li)=>{const got=l.g.filter((_,gi)=>orS.goals[li+'_'+gi]).length;const cur=li===L,lock=li>L;
+    return `<div class="x_card or_lvl${cur?' cur':''}${lock?' lock':''}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><h3>Nível ${li+1} · ${l.t}</h3><span class="fx_badge${cur?' ok':''}">${li<L?'✓ concluído':cur?'atual':'🔒'}</span></div>
+      <div style="font-size:12px;color:var(--fg2)">${l.p} · ${got}/${l.g.length} metas</div><div class="x_lvbar"><div style="width:${got/l.g.length*100}%"></div></div>
+      <div style="margin-top:6px">${l.g.map((g,gi)=>{const ok=orS.goals[li+'_'+gi];return `<div class="goal${ok?' ok':''}" ${lock?'':`onclick="orGoal(${li},${gi})"`}><div class="cbox">${ok?'✓':''}</div><span>${g[0]}</span><b class="or_meta">${g[1]}</b></div>`;}).join('')}</div>
+      <div class="ox_read" style="margin-top:8px"><strong style="color:var(--acc-fg)">Prova para subir:</strong> ${l.gate}</div>
+      ${cur&&li<3?`<button class="ghost-btn" id="or-up" style="margin-top:8px" onclick="orLevelUp()">🏁 Passei na prova · subir de nível</button>`:''}</div>`;}).join('');
+  const rub=document.getElementById('or-rub');if(!rub.dataset.ok){rub.innerHTML=OR_RUB.map((r,i)=>`<div style="display:flex;justify-content:space-between;font-size:13px;margin-top:6px"><span>${r}</span><b id="or-rv${i}" style="color:var(--acc-fg);font-family:'DM Mono',monospace">5</b></div><input type="range" min="0" max="10" value="5" id="or-r${i}" style="width:100%;accent-color:#e8ff47" oninput="document.getElementById('or-rv${i}').textContent=this.value">`).join('');rub.dataset.ok=1;}
+  const G=orS.grav;
+  document.getElementById('or-ghist').innerHTML=G.length?(G.length>=2?`<div style="font-size:12px;color:var(--fg2)">Nota média</div>${xSpark(G.map(g=>g.n.reduce((a,b)=>a+b,0)/g.n.length))}`:'')+(vg.length>=2?`<div style="font-size:12px;color:var(--fg2);margin-top:6px">Vícios por minuto (meta do nível: ${['≤ 5','≤ 3','≤ 3','≤ 2'][L]})</div>${xSpark(vg.map(g=>g.vpm))}`:'')+
+    G.slice(-6).reverse().map(g=>`<div class="session-item"><span class="sdate" style="flex:1;min-width:0;padding-right:8px">${dFmt(g.date)}${g.obs?' · '+fxEsc(g.obs):''}</span><span class="sdur">${(g.n.reduce((a,b)=>a+b,0)/g.n.length).toFixed(1).replace('.',',')}${g.vpm!=null?' · '+String(g.vpm).replace('.',',')+'/min':''}</span></div>`).join(''):'<div class="empty-state" style="padding:14px 0">A primeira gravação é o marco zero (dia 1).</div>';
+  const cnt=OR_ESC.map((_,i)=>orS.exp.filter(e=>e.d===i));
+  const next=cnt.findIndex(c=>!c.length);
+  document.getElementById('or-ladder').innerHTML=OR_ESC.map((e,i)=>{const c=cnt[i];const last=c[c.length-1];
+    return `<div class="or_step${c.length?' ok':''}${i===next?' nx':''}"><span>${i+1}. ${e}</span><span style="font-family:'DM Mono',monospace;font-size:12px">${c.length?`${c.length}× · ${last.b!=null?'nerv. '+last.b:''}`:i===next?'próximo':''}</span></div>`;}).reverse().join('');
+  const sel=document.getElementById('or-deg');const cv=sel.value;sel.innerHTML=OR_ESC.map((e,i)=>`<option value="${i}">${i+1}. ${e}</option>`).join('');sel.value=cv||String(Math.max(0,next));
+  document.getElementById('or-ehist').innerHTML=orS.exp.slice(-5).reverse().map(e=>`<div class="session-item"><span class="sdate" style="flex:1;min-width:0;padding-right:8px">${dFmt(e.date)} · ${OR_ESC[e.d]}</span><span class="sdur">${e.a??'–'} → ${e.b??'–'}</span></div>`).join('');
+}
+
+// ═══════════════════════════════════════════════════════
 // INIT
 // ═══════════════════════════════════════════════════════
 // ═══════════════════════════════════════════════════════
@@ -1901,6 +2082,7 @@ renderWater();
 renderCalCount();
 fxRender();
 oxRender();
+orRender();
 renderChecks();
 xRenderWeek();
 xRenderGuide();
@@ -1913,7 +2095,7 @@ cBuildTreino(cDiaAtivo);
 xRenderFol();
 
 // ── BACKUP ──
-const BK_KEYS=['ox_weeks','fx_games','gx_load','gx_logs','gx_body','gx_peso','hub_checks','hub_water','hub_calcount','hub_sessions','cf_checked','cf_days','cf_pull','cx_levels','cx_logs','cx_fol','cx_jogos','cx_body','cx_game'];
+const BK_KEYS=['or_state','ox_weeks','fx_games','gx_load','gx_logs','gx_body','gx_peso','hub_checks','hub_water','hub_calcount','hub_sessions','cf_checked','cf_days','cf_pull','cx_levels','cx_logs','cx_fol','cx_jogos','cx_body','cx_game'];
 function bkCopy(){
   const o={};BK_KEYS.forEach(k=>{try{const v=localStorage.getItem(k);if(v!=null)o[k]=v;}catch(e){}});
   const txt=JSON.stringify({hub:1,d:o});
