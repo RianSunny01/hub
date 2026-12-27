@@ -404,6 +404,11 @@ nav::-webkit-scrollbar{display:none;}
 .st_card.cdone{border-color:var(--accent);}
 .st_dot{width:44px;border-radius:8px;}
 .st_dot.wfull{background:var(--accent);border-color:var(--accent);}
+.x_meal{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:6px;}
+.x_meal.hi{border-color:var(--accent);}
+.x_meal>div{display:flex;justify-content:space-between;gap:8px;font-size:14px;}
+.x_meal>div span{font-family:'DM Mono',monospace;font-size:12px;color:var(--acc-fg);white-space:nowrap;}
+.x_meal p{font-size:13px;color:var(--fg2);margin-top:3px;}
 .x_srows{display:flex;flex-direction:column;gap:6px;margin-top:8px;}
 .x_srow{display:flex;align-items:center;gap:6px;}
 .x_sn{font-size:12px;font-weight:700;color:var(--fg2);width:24px;}
@@ -691,7 +696,7 @@ nav::-webkit-scrollbar{display:none;}
     <button class="c_tab" onclick="showCal('folego',this)">🫁 Fôlego</button>
     <button class="c_tab" onclick="showCal('progresso',this)">📈 Progresso</button>
     <button class="c_tab" onclick="showCal('calendario',this)">📅 Calendário</button>
-    <button class="c_tab" onclick="showCal('nutri',this)">🥗 Nutrição</button>
+    <button class="c_tab" onclick="showCal('nutri',this)">🥗 Dieta</button>
   </div>
 
   <!-- VISÃO -->
@@ -841,36 +846,37 @@ nav::-webkit-scrollbar{display:none;}
 
   <!-- NUTRIÇÃO -->
   <div id="cs-nutri" class="c_section">
-    <h2 style="margin-bottom:4px">Nutrição</h2>
-    <p style="color:var(--fg2);font-size:13px;margin-bottom:12px">Bulking: ~45 kcal e 2g de proteína por kg de peso. Base: ovo + shake Max.</p>
+    <h2 style="margin-bottom:4px">Dieta · Meta 80 kg</h2>
+    <p style="color:var(--fg2);font-size:13px;margin-bottom:12px">Sem café da manhã. Base: ovo + shake Max. Ritmo: +0,5 kg por semana.</p>
+
+    <div class="x_card" id="x-meta-card"></div>
+
     <div class="x_card">
-      <label class="x_field" style="max-width:160px">Seu peso (kg)<input type="number" inputmode="decimal" step="0.1" id="x-nut-peso" class="x_inp" onchange="xSaveNutPeso()"></label>
-      <div id="x-nut-out" style="margin-top:12px"></div>
+      <label class="x_field" style="max-width:180px">Peso de hoje (kg)<input type="number" inputmode="decimal" step="0.1" id="x-nut-peso" class="x_inp"></label>
+      <button class="save-btn" onclick="xSaveNutPeso()">💾 Salvar peso</button>
+      <p style="font-size:12px;color:var(--fg2);margin-top:6px">Pese todo domingo de manhã, em jejum, depois do banheiro.</p>
+      <div id="x-nut-out" style="margin-top:10px"></div>
     </div>
-    <div class="c_aviso"><strong>Por que não só ovo:</strong> um ovo tem ~6g de proteína. Para bater ~140g só com ovo seriam mais de 20 ovos por dia: inviável e enjoa em uma semana. O plano usa <strong>6 ovos/dia</strong> como base e completa com o shake, frango, leite e feijão.</div>
-    <div class="c_ngrid">
-      <div class="c_nc" style="grid-column:1/-1">
-        <div class="c_nt">Café da manhã</div><div class="c_nk">~650</div>
-        <div class="c_nd">4 ovos mexidos · 2 pães ou 1 cuscuz · 300ml de leite · 1 banana<br><span style="color:var(--acc-fg);font-weight:700">~45g proteína</span></div>
-      </div>
-      <div class="c_nc" style="grid-column:1/-1">
-        <div class="c_nt">Almoço</div><div class="c_nk">~750</div>
-        <div class="c_nd">150g de frango (peito ou coxa) · 4 colheres de arroz · 1 concha de feijão · salada<br><span style="color:var(--acc-fg);font-weight:700">~55g proteína</span></div>
-      </div>
-      <div class="c_nc" style="grid-column:1/-1">
-        <div class="c_nt">Pré-treino (1h antes)</div><div class="c_nk">~350</div>
-        <div class="c_nd">Pão com pasta de amendoim + banana</div>
-      </div>
-      <div class="c_nc" style="grid-column:1/-1;border-color:var(--accent)">
-        <div class="c_nt">Shake Max (pós-treino)</div><div class="c_nk">~1.050</div>
-        <div class="c_nd"><strong>5 dosadores Mass Titanium 17500</strong> (160g) + <strong>1 dose 100% Whey Max</strong> + 300ml leite integral + 1 banana + 2 col. aveia<br><span style="color:var(--acc-fg);font-weight:700">~50g proteína · até 1h após o treino · sexta: à tarde</span><br><span style="font-size:11px">Valores aproximados: confira o rótulo do seu sabor.</span></div>
-      </div>
-      <div class="c_nc" style="grid-column:1/-1">
-        <div class="c_nt">Jantar</div><div class="c_nk">~450</div>
-        <div class="c_nd">2 ovos · arroz · 1 concha de feijão · salada<br><span style="color:var(--acc-fg);font-weight:700">~20g proteína</span></div>
-      </div>
+
+    <div class="x_lbl" style="margin-top:14px">Cardápio do dia (~3.200 kcal · ~185 g de proteína)</div>
+    <div class="x_meal"><div><b>12h · Almoço</b><span>~850 kcal · 55 g</span></div><p>150 g de frango (ou carne) · 5 colheres de arroz · 1 concha cheia de feijão · salada · 1 fio de azeite</p></div>
+    <div class="x_meal"><div><b>15h30 · Lanche</b><span>~650 kcal · 35 g</span></div><p>4 ovos mexidos · 2 pães franceses ou 1 cuscuz · 1 banana</p></div>
+    <div class="x_meal hi"><div><b>16h45 · Pré-treino</b><span>~350 kcal · 17 g</span></div><p>1/3 do shake Max (bata o shake inteiro e guarde o resto na geladeira)</p></div>
+    <div class="x_meal"><div><b>18h · Treino</b><span></span></div><p>Calistenia, seg a sex</p></div>
+    <div class="x_meal hi"><div><b>19h30 · Pós-treino</b><span>~700 kcal · 33 g</span></div><p>Os 2/3 restantes do shake (chacoalhe antes)</p></div>
+    <div class="x_meal"><div><b>20h30 · Jantar</b><span>~650 kcal · 45 g</span></div><p>2 ovos · 100 g de carne moída ou frango · arroz · feijão</p></div>
+
+    <div class="c_nc" style="grid-column:1/-1;border-color:var(--accent);margin-top:10px">
+      <div class="c_nt">Shake Max (1 por dia)</div><div class="c_nk">~1.050</div>
+      <div class="c_nd"><strong>5 dosadores Mass Titanium 17500</strong> (160 g) + <strong>1 dose 100% Whey Max</strong> + 300 ml de leite integral + 1 banana + 2 colheres de aveia<br><span style="color:var(--acc-fg);font-weight:700">~50 g de proteína · sábado e domingo: tome inteiro à tarde</span><br><span style="font-size:11px">Valores aproximados: confira o rótulo do seu sabor.</span></div>
     </div>
-    <div class="c_aviso"><strong>Regras:</strong> creatina 3–5g todo dia, inclusive no descanso. Na sexta (descanso), tome o shake à tarde mesmo sem treino. Pese toda segunda, em jejum: subir 0,5–0,75 kg por semana é o ritmo do bulking. Não subiu em 2 semanas → some 1 concha de arroz ou 1 col. de pasta de amendoim por dia. Subiu mais de 1 kg na semana → tire 1 dosador do hipercalórico. Sábado (corrida) e quinta (futebol): +1 banana e +1 concha de arroz.</div>
+
+    <div class="c_aviso"><strong>Regras para chegar nos 80 kg:</strong><br>
+      • <strong>Subiu menos de 0,3 kg na semana:</strong> some 1 concha de arroz no almoço ou 1 colher de pasta de amendoim no shake.<br>
+      • <strong>Subiu mais de 1 kg na semana:</strong> tire 1 dosador do hipercalórico (é gordura demais).<br>
+      • <strong>Sem fome?</strong> Beba calorias: o shake é o mais fácil. Não pule o lanche das 15h30: ele substitui o café da manhã.<br>
+      • <strong>Creatina</strong> 3–5 g todo dia, inclusive fim de semana.<br>
+      • <strong>Futebol (quinta):</strong> +1 banana e +1 concha de arroz.</div>
   </div>
 </div><!-- /hpage-cal -->
 
@@ -1610,23 +1616,27 @@ async function xPhRemove(id){
 }
 
 // ── NUTRIÇÃO (calcula pelo peso) ──
+const META_KG=80, META_INI=63, META_RITMO=0.5;
+function xPesoAtual(){const ps=xBody.filter(b=>b.peso!=null);return ps.length?ps[ps.length-1]:null;}
 function xRenderNutri(){
-  const peso=ls.get('gx_peso',null);
+  const ult=xPesoAtual(), p=ult?ult.peso:META_INI;
   const inp=document.getElementById('x-nut-peso');
-  if(peso&&!inp.value)inp.value=peso;
-  const p=parseFloat((inp.value||'').replace(',','.'));
+  const falta=Math.max(0,META_KG-p), pct=Math.min(100,Math.max(0,(p-META_INI)/(META_KG-META_INI)*100));
+  const ps=xBody.filter(b=>b.peso!=null);
+  let ritmo=null;
+  if(ps.length>=2){const a=ps[Math.max(0,ps.length-5)],b=ps[ps.length-1];const sem=(dParse(b.date)-dParse(a.date))/604800000;if(sem>=0.9)ritmo=(b.peso-a.peso)/sem;}
+  const r=ritmo&&ritmo>0.05?ritmo:META_RITMO;
+  const prev=new Date();prev.setDate(prev.getDate()+Math.ceil(falta/r*7));
+  document.getElementById('x-meta-card').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:baseline"><div class="x_lbl" style="margin:0">Progresso até 80 kg</div><span style="font-family:'DM Mono',monospace;font-size:13px">${fmtKg(p)} kg</span></div>
+    <div class="c_progbar" style="margin:8px 0"><div class="c_progfill" style="width:${pct}%"></div></div>
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--fg2)"><span>63 kg</span><span>faltam <strong style="color:var(--fg)">${fmtKg(falta)} kg</strong></span><span>80 kg</span></div>
+    <p style="font-size:13px;margin-top:8px">${falta<=0?'🏆 Meta atingida!':`Ritmo ${ritmo!=null?'atual: <strong>'+(ritmo>=0?'+':'')+fmtKg(Math.round(ritmo*100)/100)+' kg/semana</strong>':'previsto: <strong>+0,5 kg/semana</strong>'} → previsão: <strong>${prev.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}</strong>`}</p>
+    ${ritmo!=null&&ritmo<0.3?'<p style="font-size:12px;color:var(--red);margin-top:4px">Abaixo de 0,3 kg/semana: coma mais (veja as regras abaixo).</p>':''}${ritmo!=null&&ritmo>1?'<p style="font-size:12px;color:var(--red);margin-top:4px">Acima de 1 kg/semana: muita gordura, tire 1 dosador.</p>':''}`;
   const el=document.getElementById('x-nut-out');
-  if(!(p>35&&p<200)){el.innerHTML='<p style="font-size:13px;color:var(--fg2)">Digite seu peso para calcular suas metas.</p>';return;}
-  const kcal=Math.round(p*45/50)*50, prot=Math.round(p*2), base=3250, dif=kcal-base;
-  el.innerHTML=`<div class="c_mbar" style="margin-top:0">
-      <div class="c_mp">Calorias<span style="color:var(--acc-fg)">${kcal}</span></div>
-      <div class="c_mp">Proteína<span style="color:var(--acc-fg)">${prot}g</span></div>
-      <div class="c_mp">Ovos/dia<span>6</span></div>
-    </div>
-    <p style="font-size:13px;color:var(--fg2);margin-top:8px">O cardápio abaixo dá ~${base} kcal e ~180g de proteína. ${
-      Math.abs(dif)<150?'Já está na sua meta.':dif>0?`Faltam ~${dif} kcal: some ${Math.ceil(dif/130)} concha(s) de arroz ou ${Math.ceil(dif/90)} colher(es) de pasta de amendoim por dia.`:`Passa ~${-dif} kcal: tire ${Math.ceil(-dif/130)} concha(s) de arroz por dia.`}</p>`;
+  el.innerHTML=ps.length?xSpark(ps.slice(-12).map(b=>b.peso))+ps.slice(-4).reverse().map(b=>`<div class="session-item"><span class="sdate">${dFmt(b.date)}</span><span class="sdur">${fmtKg(b.peso)} kg</span></div>`).join(''):'<p style="font-size:13px;color:var(--fg2)">Registre seu peso para acompanhar.</p>';
 }
-function xSaveNutPeso(){const p=parseFloat(document.getElementById('x-nut-peso').value.replace(',','.'));if(p>35&&p<200)ls.set('gx_peso',p);xRenderNutri();}
+function xSaveNutPeso(){const i=document.getElementById('x-nut-peso');const p=parseFloat(i.value.replace(',','.'));if(!(p>35&&p<200))return;
+  const t=todayKey();xBody=xBody.filter(b=>b.date!==t);xBody.push({date:t,peso:p,braco:null});xBody.sort((a,b)=>a.date.localeCompare(b.date));ls.set('gx_body',xBody);ls.set('gx_peso',p);i.value='';xRenderNutri();}
 
 // ── FÔLEGO: PROTOCOLOS ──
 const XPRESETS={
