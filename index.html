@@ -432,6 +432,87 @@ nav::-webkit-scrollbar{display:none;}
 .x_fdate{font-size:11px;color:var(--fg2);text-transform:uppercase;letter-spacing:.05em;}
 .x_ftit{font-weight:700;font-size:15px;margin:2px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
 .x_frow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px;}
+
+/* ══════════ VISUAL V2 · MINIMALISTA ══════════ */
+:root{
+  --bg:#0b0b0c; --bg2:#151517; --bg3:#1e1e21; --fg:#ededed; --fg2:#8d8d93;
+  --border:rgba(255,255,255,.07); --accent:#d4f04a; --acc-fg:#d4f04a;
+  --green:#5ee2a0; --red:#ff6b6b; --blue:#6cb8ff; --orange:#ffa45c; --pink:#ff7ac6;
+  --warn-bg:#151517; --warn-bd:rgba(255,255,255,.07); --warn-fg:#a9a9ae; --warn-st:#ededed;
+  --r:14px;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
+  --bg:#f5f5f3; --bg2:#ffffff; --bg3:#eeeeeb; --fg:#151515; --fg2:#6e6e72; --border:rgba(0,0,0,.08);
+  --accent:#d4f04a; --acc-fg:#5a6a00; --warn-bg:#ffffff; --warn-bd:rgba(0,0,0,.08); --warn-fg:#555; --warn-st:#151515;}}
+:root[data-theme="light"]{--bg:#f5f5f3; --bg2:#ffffff; --bg3:#eeeeeb; --fg:#151515; --fg2:#6e6e72; --border:rgba(0,0,0,.08);
+  --accent:#d4f04a; --acc-fg:#5a6a00; --warn-bg:#ffffff; --warn-bd:rgba(0,0,0,.08); --warn-fg:#555; --warn-st:#151515;}
+body{font-size:15px;letter-spacing:-.005em;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'DM Sans',system-ui,sans-serif!important;font-weight:700;letter-spacing:-.02em;text-transform:none}
+h1{font-size:2rem!important;line-height:1.1}
+h2{font-size:1.4rem!important}
+h3{font-size:1.05rem!important}
+.hpage{padding:22px 16px 28px}
+/* rótulos discretos */
+.sec-lbl,.x_lbl,.c_lbl,.c_nt,.sl{font-family:'DM Sans',sans-serif!important;font-size:12px!important;font-weight:600!important;
+  letter-spacing:.01em!important;text-transform:none!important;color:var(--fg2)!important}
+.sec-lbl{margin:26px 2px 10px!important}
+/* superfícies: sem caixa dentro de caixa pesada */
+.x_card,.check-row,.water-card,.cal-count-card,.c_stat,.x_ex,.x_meal,.c_nc,.fx_p,.x_fday,.c_phase,.c_ms,.c_tcard,.date-banner,.study-total{
+  background:var(--bg2)!important;border:1px solid var(--border)!important;border-radius:var(--r)!important;box-shadow:none}
+.session-item{background:transparent!important;border:none!important;border-bottom:1px solid var(--border)!important;border-radius:0!important;padding:10px 2px!important;margin:0!important}
+.x_card .x_ex,.x_card .c_stat{background:var(--bg3)!important;border-color:transparent!important}
+/* números: grandes e neutros */
+.c_num,.cal-big,.stval,.num{font-family:'DM Sans',sans-serif!important;font-weight:700!important;color:var(--fg)!important;letter-spacing:-.03em}
+.c_num{font-size:1.7rem!important}
+.c_stat{padding:14px 8px!important}
+.timer-display{font-family:'DM Sans',sans-serif!important;font-weight:700;letter-spacing:-.03em;color:var(--fg)!important}
+/* checklist */
+.check-row{padding:15px 16px!important;margin-bottom:8px!important;gap:14px!important}
+.check-row:hover{border-color:var(--border)!important}
+.cbox{width:22px!important;height:22px!important;border-radius:50%!important;border:1.5px solid var(--fg2)!important;opacity:.8}
+.check-row.cdone{opacity:1!important}
+.check-row.cdone .cbox,.goal.ok .cbox{background:var(--accent)!important;border-color:var(--accent)!important;color:#111!important;opacity:1}
+.check-row.cdone .clabel{color:var(--fg2);text-decoration:line-through;text-decoration-color:var(--fg2)}
+.wdot{border:none!important;background:var(--bg3)!important}
+.wdot.wfull{background:var(--blue)!important}
+.st_dot.wfull{background:var(--accent)!important}
+/* botões */
+.accent-btn,.save-btn,.blue-btn,.tbtn-start{background:var(--accent)!important;color:#111!important;border:none!important;border-radius:11px!important;font-weight:700!important}
+.ghost-btn,.small-btn,.tbtn-pause,.x_lvbtn{background:var(--bg3)!important;color:var(--fg)!important;border:none!important;border-radius:11px!important}
+.small-btn:hover,.ghost-btn:hover{color:var(--fg)!important}
+/* abas internas: controle segmentado */
+.c_nav,.c_chips,.x_presets{gap:2px!important;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:3px!important;margin:0 0 14px!important;overflow-x:auto}
+.c_tab,.c_chip,.x_presets .c_chip{background:transparent!important;border:none!important;color:var(--fg2)!important;border-radius:9px!important;padding:8px 12px!important;font-size:13px!important;font-weight:600!important}
+.c_tab.active,.c_chip.active{background:var(--bg3)!important;color:var(--fg)!important}
+.ftab{background:transparent!important;border:1px solid var(--border)!important;color:var(--fg2)!important}
+.ftab.active{background:var(--fg)!important;color:var(--bg)!important;border-color:var(--fg)!important}
+/* etiquetas */
+.c_exser,.c_badge{background:var(--bg3)!important;color:var(--fg)!important;border:none!important;font-family:'DM Mono',monospace;font-weight:500!important}
+.c_badge.ac{background:var(--accent)!important;color:#111!important}
+/* avisos: sem caixa amarela gritando */
+.c_aviso{background:var(--bg2)!important;border:1px solid var(--border)!important;border-left:3px solid var(--accent)!important;color:var(--fg2)!important;border-radius:var(--r)!important}
+.c_aviso strong{color:var(--fg)!important}
+/* barras */
+.c_progbar,.x_lvbar,.bar{background:var(--bg3)!important;height:6px!important;border-radius:99px!important}
+.c_progfill,.x_lvbar>div{border-radius:99px!important}
+/* inputs */
+.x_inp,.c_ptable input,textarea.ox_ta{background:var(--bg3)!important;border:1px solid transparent!important;border-radius:10px!important}
+.x_inp:focus,.ox_ta:focus{outline:2px solid var(--accent)!important;outline-offset:0}
+/* calendário do histórico */
+.hc_d{border:none!important;border-radius:10px!important}
+.hc_d.tod{box-shadow:inset 0 0 0 1.5px var(--fg)}
+/* ── NAVEGAÇÃO INFERIOR (zona do polegar) ── */
+nav{order:99;position:sticky!important;top:auto!important;bottom:0;border-bottom:none!important;border-top:1px solid var(--border)!important;
+  background:color-mix(in srgb,var(--bg) 88%,transparent)!important;backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);
+  padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))!important;gap:0!important;overflow:visible!important}
+.htab{flex:1;display:flex!important;flex-direction:column;align-items:center;gap:3px;background:transparent!important;border:none!important;
+  color:var(--fg2)!important;padding:6px 0 4px!important;font-size:10.5px!important;font-weight:600!important;border-radius:10px!important;min-width:0}
+.htab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.htab.active{color:var(--fg)!important;background:transparent!important}
+.htab.active svg{stroke:var(--fg)}
+.htab.active::after{content:'';width:4px;height:4px;border-radius:50%;background:var(--accent);margin-top:1px}
+.htab:not(.active)::after{content:'';width:4px;height:4px;margin-top:1px}
+body{padding-bottom:0!important}
 </style>
 </head><body>
 <!-- ══ TOP NAV ══ -->
@@ -2153,6 +2234,20 @@ function orRender(){
   document.getElementById('or-ehist').innerHTML=orS.exp.slice(-5).reverse().map(e=>`<div class="session-item"><span class="sdate" style="flex:1;min-width:0;padding-right:8px">${dFmt(e.date)} · ${OR_ESC[e.d]}</span><span class="sdur">${e.a??'–'} → ${e.b??'–'}</span></div>`).join('');
 }
 
+
+// ── VISUAL V2: ícones da barra inferior e rótulos sem emoji ──
+(function navV2(){
+  const I={checklist:'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>',
+    ox:'<path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/>',
+    or:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><path d="M12 18v4"/>',
+    fut:'<circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z"/><path d="M12 3v4M21 10l-5 0M3 10h5M7 20l2-5.5M17 20l-2-5.5"/>',
+    cal:'<path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/>'};
+  const L={checklist:'Hoje',ox:'Oxford',or:'Oratória',fut:'Futebol',cal:'Treino'};
+  document.querySelectorAll('nav .htab').forEach(b=>{const m=(b.getAttribute('onclick')||'').match(/showHub\('(\w+)'/);if(!m)return;const k=m[1];
+    b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]||''}</svg><span>${L[k]||b.textContent}</span>`;b.setAttribute('aria-label',L[k]||'');});
+  const strip=t=>t.replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/u,'');
+  document.querySelectorAll('.c_tab,.sec-lbl').forEach(el=>{if(el.children.length===0)el.textContent=strip(el.textContent);});
+})();
 // ═══════════════════════════════════════════════════════
 // INIT
 // ═══════════════════════════════════════════════════════
