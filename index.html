@@ -692,6 +692,12 @@ body{padding-bottom:0!important}
     </div>
     <div class="x_card" id="cl-steps"></div>
     <div class="x_card">
+      <div class="x_lbl">Explicação escrita (passo 2 · sem olhar nada)</div>
+      <textarea id="cl-esc" class="x_inp ox_ta" rows="5" style="width:100%;text-align:left;font-family:inherit;padding:10px;margin-top:6px" placeholder="1. A ideia em 1 frase&#10;2. Comparação&#10;3. Exemplo&#10;4. Por que importa"></textarea>
+      <div class="c_lbl" id="cl-esc-n" style="margin-top:4px"></div>
+      <p style="font-size:12px;color:var(--fg2);margin-top:6px">Na hora de gravar, <strong style="color:var(--fg)">esconda o texto</strong>. Gravar lendo treina leitura, não explicação.</p>
+    </div>
+    <div class="x_card">
       <div class="x_lbl">Avalie a gravação (1 ponto por item)</div>
       <div id="cl-ck"></div>
       <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
@@ -2326,9 +2332,9 @@ function orRender(){
 const CL_PUB=['Criança de 10 anos','Colega sem formação na área','Especialista'];
 const CL_SUG=['Domingo: refaça a pior explicação da semana','Segunda: algo do trabalho (manutenção, subestação)','Terça: algo do trabalho','Quarta: algo do trabalho','Quinta: algo da leitura (livro ou evangelhos)','Sexta: algo da leitura','Sábado: algo que você NÃO sabe, aprendido hoje do zero'];
 const CL_STEPS=[['Diga a ideia em 1 frase, sem olhar nada','Se não sair, você ainda não entendeu. Ótimo: agora sabe o que estudar.'],
- ['Explique em voz alta o "como" e o "porquê", sem olhar','3 perguntas: o que é? por que acontece / para que serve? o que acontece se não tiver? Anote onde travar.'],
+ ['Escreva sua explicação do "como" e do "porquê", sem olhar','Use o campo abaixo. 3 perguntas: o que é? por que acontece / para que serve? o que acontece se não tiver? Anote onde travar.'],
  ['Volte à fonte só onde travou','Não releia tudo. Estude só a lacuna.'],
- ['Grave 1 minuto, nesta ordem','① a ideia em 1 frase · ② uma comparação com o dia a dia · ③ um exemplo concreto · ④ por que isso importa para quem ouve · ⑤ a frase do início de novo.'],
+ ['Esconda o texto e grave 1 minuto, nesta ordem','① a ideia em 1 frase · ② uma comparação com o dia a dia · ③ um exemplo concreto · ④ por que isso importa para quem ouve · ⑤ a frase do início de novo.'],
  ['Escute e dê a nota abaixo','Seja duro. A nota é da gravação, não de você.'],
  ['Grave de novo, mais curto','A 2ª versão precisa ser menor e com nota maior.']];
 const CL_CK=['Dá para resumir tudo em 1 frase','Nenhuma palavra técnica sem explicar','Frases curtas (até ~12 palavras)','Tem uma comparação com o dia a dia','Tem um exemplo concreto'];
@@ -2341,10 +2347,14 @@ function clPub(i){const c=clCur();c.pub=i;clSave();clRender();}
 function clNota(n){const c=clCur();c['n'+n]=CL_CK.filter((_,i)=>c.ck[i]).length;c.ck={};clSave();clRender();}
 function clSalvar(){const c=clCur();c.ass=document.getElementById('cl-ass').value.trim();const tr=document.getElementById('cl-trav').value.trim();
   const m=document.getElementById('cl-msg');if(!c.ass){m.textContent='Escreva o assunto primeiro.';return;}if(c.n1==null){m.textContent='Salve a nota de pelo menos 1 gravação.';return;}
-  clS.days[c.d]={ass:c.ass,pub:c.pub,n1:c.n1,n2:c.n2,trav:tr};clSave();m.textContent='✅ Salvo no histórico.';clRender();}
+  clS.days[c.d]={ass:c.ass,pub:c.pub,n1:c.n1,n2:c.n2,trav:tr,esc:c.esc||''};clSave();m.textContent='✅ Salvo no histórico.';clRender();}
 function clRender(){if(!document.getElementById('cl-steps'))return;const c=clCur();const dow=new Date().getDay();
   document.getElementById('cl-sug').textContent='Sugestão de hoje: '+CL_SUG[dow];
   const a=document.getElementById('cl-ass');if(document.activeElement!==a)a.value=c.ass||(clS.days[c.d]||{}).ass||'';a.oninput=()=>{c.ass=a.value;clSave();};
+  const es=document.getElementById('cl-esc');if(document.activeElement!==es)es.value=c.esc||(clS.days[c.d]||{}).esc||'';
+  const escN=()=>{const w=es.value.trim().split(/\s+/).filter(Boolean).length;const fr=es.value.split(/[.!?\n]+/).map(x=>x.trim().split(/\s+/).filter(Boolean).length).filter(n=>n>0);const longas=fr.filter(n=>n>12).length;
+    document.getElementById('cl-esc-n').textContent=w?`${w} palavras · ${fr.length} frases · ${longas} frase${longas===1?'':'s'} com mais de 12 palavras`:'';};
+  es.oninput=()=>{c.esc=es.value;clSave();escN();};escN();
   const t=document.getElementById('cl-trav');if(document.activeElement!==t&&!t.value)t.value=(clS.days[c.d]||{}).trav||'';
   document.getElementById('cl-pub').innerHTML=CL_PUB.map((p,i)=>`<button class="c_chip${c.pub===i?' active':''}" onclick="clPub(${i})">${p}</button>`).join('');
   document.getElementById('cl-steps').innerHTML='<div class="x_lbl">Os 6 passos (toque ao concluir)</div>'+CL_STEPS.map((s,i)=>`<div class="cl_step${c.st[i]?' ok':''}" onclick="clStep(${i})"><div class="cl_n">${c.st[i]?'✓':i+1}</div><div><strong style="font-size:14px">${s[0]}</strong><p>${s[1]}</p></div></div>`).join('');
@@ -2355,7 +2365,7 @@ function clRender(){if(!document.getElementById('cl-steps'))return;const c=clCur
   const notas=ks.map(k=>clS.days[k].n2??clS.days[k].n1).filter(x=>x!=null);const med=notas.slice(-7);
   document.getElementById('cl-stats').innerHTML=`<div class="c_stat"><div class="c_num">${tot}</div><div class="c_lbl">Explicações</div></div><div class="c_stat"><div class="c_num">${last7.length}/7</div><div class="c_lbl">Últimos 7 dias</div></div><div class="c_stat"><div class="c_num">${med.length?(med.reduce((a,b)=>a+b,0)/med.length).toFixed(1).replace('.',','):'—'}</div><div class="c_lbl">Nota média</div></div>`;
   document.getElementById('cl-sem').innerHTML=dow===6||dow===0?'<strong>Teste da semana:</strong> explique 1 assunto para uma pessoa de verdade e peça que ela repita com as palavras dela. O que sair errado foi você que explicou mal. Anote em "Onde eu travei".':'<strong>Sábado ou domingo:</strong> teste da repetição com uma pessoa de verdade.';
-  document.getElementById('cl-list').innerHTML=tot?ks.slice().reverse().map(k=>{const d=clS.days[k];return `<div class="session-item"><div style="display:flex;justify-content:space-between;gap:8px"><strong style="font-size:14px">${d.ass}</strong><span class="c_lbl">${dFmt(k)}</span></div><div style="font-size:12px;color:var(--fg2);margin-top:2px">${CL_PUB[d.pub]} · 1ª ${d.n1??'—'}/5 → 2ª ${d.n2??'—'}/5</div>${d.trav?`<div style="font-size:13px;margin-top:4px">Travei: ${d.trav}</div>`:''}</div>`;}).join(''):'<p style="font-size:13px;color:var(--fg2)">Nenhuma explicação ainda.</p>';}
+  document.getElementById('cl-list').innerHTML=tot?ks.slice().reverse().map(k=>{const d=clS.days[k];return `<div class="session-item"><div style="display:flex;justify-content:space-between;gap:8px"><strong style="font-size:14px">${d.ass}</strong><span class="c_lbl">${dFmt(k)}</span></div><div style="font-size:12px;color:var(--fg2);margin-top:2px">${CL_PUB[d.pub]} · 1ª ${d.n1??'—'}/5 → 2ª ${d.n2??'—'}/5</div>${d.esc?`<details style="margin-top:4px"><summary class="c_lbl" style="cursor:pointer">Ver explicação escrita</summary><div style="font-size:13px;white-space:pre-wrap;margin-top:4px">${d.esc.replace(/</g,'&lt;')}</div></details>`:''}${d.trav?`<div style="font-size:13px;margin-top:4px">Travei: ${d.trav}</div>`:''}</div>`;}).join(''):'<p style="font-size:13px;color:var(--fg2)">Nenhuma explicação ainda.</p>';}
 // ═══════════════════════════════════════════════════════
 // INIT
 // ═══════════════════════════════════════════════════════
