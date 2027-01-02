@@ -513,6 +513,7 @@ nav{order:99;position:sticky!important;top:auto!important;bottom:0;border-bottom
 .htab.active::after{content:'';width:4px;height:4px;border-radius:50%;background:var(--accent);margin-top:1px}
 .htab:not(.active)::after{content:'';width:4px;height:4px;margin-top:1px}
 body{padding-bottom:0!important}
+#hpage-fut{display:none!important}
 </style>
 </head><body>
 <!-- ══ TOP NAV ══ -->
@@ -520,7 +521,6 @@ body{padding-bottom:0!important}
   <button class="htab active" onclick="showHub('checklist',this)">☑️ Checklist</button>
   <button class="htab" onclick="showHub('ox',this)">📖 Oxford</button>
   <button class="htab" onclick="showHub('or',this)">🎤 Oratória</button>
-  <button class="htab" onclick="showHub('fut',this)">⚽ Futebol</button>
   <button class="htab" onclick="showHub('cal',this)">💪 Treino</button>
 </nav>
 
@@ -540,20 +540,6 @@ body{padding-bottom:0!important}
   </div>
   <div class="check-row" id="cr-leitura" onclick="toggleCheck('leitura')">
     <div class="cbox" id="cb-leitura"></div><span class="clabel">20 páginas de leitura (livro)</span>
-  </div>
-
-  <div class="sec-lbl">Estudo</div>
-  <div class="water-card st_card" id="cr-estudo">
-    <div class="water-top">
-      <span style="font-size:15px;font-weight:600;">📚 Estudo</span>
-      <span style="font-family:'DM Mono',monospace;font-size:13px;color:var(--fg2)" id="stcount">0 / 3h</span>
-    </div>
-    <div class="water-dots" id="stdots"></div>
-    <div style="display:flex;gap:8px;align-items:center">
-      <button class="accent-btn" id="stbtn" onclick="addStudy(1)">+1h</button>
-      <button class="ghost-btn" onclick="addStudy(-1)" aria-label="desfazer 1h">↺</button>
-      <span id="cb-estudo" hidden></span>
-    </div>
   </div>
 
   <div class="sec-lbl">Oratória</div>
@@ -788,7 +774,7 @@ body{padding-bottom:0!important}
     <div class="c_hero">
       <div class="c_hero-meta">
         <span class="c_badge ac">BULKING</span>
-        <span class="c_badge">20 DEZ → 20 MAR</span>
+        <span class="c_badge">02 JAN → 02 ABR</span>
         <span class="c_badge">EM CASA</span>
       </div>
       <h1>Bulking<br>13 Semanas</h1>
@@ -807,7 +793,7 @@ body{padding-bottom:0!important}
       <div class="c_stat"><div class="c_num" id="c-pct">0%</div><div class="c_lbl">Progresso</div></div>
     </div>
     <div class="c_progwrap">
-      <div class="c_proglbl"><span>Início — 20 Dez</span><span>Fim — 20 Mar 2027</span></div>
+      <div class="c_proglbl"><span>Início — 02 Jan</span><span>Fim — 02 Abr 2027</span></div>
       <div class="c_progbar"><div class="c_progfill" id="c-prog" style="width:0%"></div></div>
     </div>
     <div class="x_card" id="x-phase-card"></div>
@@ -1003,7 +989,10 @@ document.getElementById('today-lbl').textContent =
 // ═══════════════════════════════════════════════════════
 // CHECKLIST
 // ═══════════════════════════════════════════════════════
-const CHECKS = ['oracao','biblia','leitura','estudo','voz','missao'];
+(function reset0201(){try{if(localStorage.getItem('reset_20270102'))return;
+  ['gx_logs','gx_load','bw_levels','hub_calcount','cf_days','cf_checked','cf_pull','cx_levels','cx_logs','cx_fol','hub_checks','hub_water','hub_sessions','hub_study','or_state'].forEach(k=>localStorage.removeItem(k));
+  localStorage.setItem('reset_20270102','1');}catch(e){}})();
+const CHECKS = ['oracao','biblia','leitura','voz','missao'];
 const CHECK_NAMES={oracao:'Oração',biblia:'Bíblia',leitura:'Leitura',voz:'Academia da voz',missao:'Missão de oratória',estudo:'3h de estudo'};
 let checkData = ls.get('hub_checks',{});
 
@@ -1073,7 +1062,7 @@ const STMAX=3;
 function getSt(){return (ls.get('hub_study',{})[todayKey()])||0;}
 function addStudy(d){const o=ls.get('hub_study',{});const n=Math.max(0,Math.min(STMAX,(o[todayKey()]||0)+d));o[todayKey()]=n;ls.set('hub_study',o);
   const t=getCheckToday();t.estudo=n>=STMAX;saveCheckToday(t);renderChecks();renderStudy();}
-function renderStudy(){const n=getSt();
+function renderStudy(){if(!document.getElementById('stcount'))return;const n=getSt();
   document.getElementById('stcount').textContent=`${n}h / ${STMAX}h`;
   document.getElementById('stdots').innerHTML=Array.from({length:STMAX},(_,i)=>`<div class="wdot st_dot${i<n?' wfull':''}"></div>`).join('');
   document.getElementById('stbtn').disabled=n>=STMAX;}
@@ -1164,12 +1153,12 @@ function undoCalTreino(){
 }
 
 // ═══════════════════════════════════════════════════════
-// ACADEMIA — BULKING 13 SEMANAS, FOCO BRAÇOS (20 DEZ → 20 MAR)
+// ACADEMIA — BULKING 13 SEMANAS, FOCO BRAÇOS (02 JAN → 02 ABR)
 // ═══════════════════════════════════════════════════════
-const C_INICIO=new Date(2026,11,20);
-const C_TOTAL=91; // 20/12 → 20/03 (13 semanas)
+const C_INICIO=new Date(2027,0,2);
+const C_TOTAL=91; // 02/01 → 02/04 (13 semanas)
 const C_DIAS_SEMANA=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
-const C_TREINO_DAYS=[1,2,3,4,5]; // Seg–Sex (+ dom 20/12 de início)
+const C_TREINO_DAYS=[1,2,3,4,5]; // Seg–Sex (+ sáb 02/01 de início)
 
 const dKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const dParse=k=>new Date(k+'T12:00:00');
@@ -1282,7 +1271,7 @@ const XW={
   B:{dow:2,nome:'Empurrar',cor:'var(--blue)',ex:['bw_push','bw_tri','bw_pike','bw_pyr'],nota:'Peito, tríceps e ombro. Só chão.'},
   C:{dow:3,nome:'Puxar',cor:'var(--green)',ex:['bw_pull','bw_chin','bw_hang','bw_core'],nota:'Barra primeiro, com energia total.'},
   D:{dow:4,nome:'Braços',cor:'var(--accent)',ex:['bw_chin','bw_tri','bw_iso','bw_push','bw_pyr'],nota:'Mais leve: à noite tem futebol. Treine cedo.'},
-  E:{dow:5,nome:'Superior completo',cor:'var(--pink)',ex:['bw_push','bw_pull','bw_pike','bw_chin','bw_core'],nota:'Empurrar e puxar no mesmo treino, volume moderado. Também é o treino do domingo 20/12, de início.'},
+  E:{dow:5,nome:'Superior completo',cor:'var(--pink)',ex:['bw_push','bw_pull','bw_pike','bw_chin','bw_core'],nota:'Empurrar e puxar no mesmo treino, volume moderado. Também é o treino do sábado 02/01, de início.'},
 };
 let xBwLv=ls.get('bw_levels',{bw_push:1});
 const xBwL=id=>Math.min(xBwLv[id]||0,XLIB[id].lv.length-1);
@@ -1290,7 +1279,7 @@ const xBwL=id=>Math.min(xBwLv[id]||0,XLIB[id].lv.length-1);
 const XCOMP=['agach','supino','incl','puxada','remada','supfech','desenv'];
 function xWeek(){return Math.max(1,Math.min(13,Math.floor(cToday()/7)+1));}
 function xPhase(){const w=xWeek();
-  if(w===1)return {n:1,w,t:'Fase 1 · Semana de adaptação',d:'Domingo a sexta, com 1 série a menos em cada exercício para segurar a dor muscular. Descubra seu nível.'};
+  if(w===1)return {n:1,w,t:'Fase 1 · Semana de adaptação',d:'Sábado 02/01 e segunda a sexta, com 1 série a menos em cada exercício para segurar a dor muscular. Descubra seu nível.'};
   if(w<=4)return {n:1,w,t:'Fase 1 · Volume',d:'Descubra seu nível em cada exercício e suba quando bater o topo em todas as séries.'};
   if(w<=8)return {n:2,w,t:'Fase 2 · Mais braço',d:'+1 série nos exercícios de braço.'};
   if(w===9)return {n:3,w,t:'Semana 9 · Deload',d:'Metade das séries, mesmo nível. Recupere, não pule esta semana.'};
@@ -1350,16 +1339,16 @@ function cUpdateStats(){
   document.getElementById('c-dia-atual').textContent=t<0?'—':dAtual;
   document.getElementById('c-pct').textContent=pct+'%';
   document.getElementById('c-prog').style.width=pct+'%';
-  const P=xPhase(),pc=document.getElementById('x-phase-card');if(pc)pc.innerHTML=t<0?'<div class="x_lbl">Começa em 20/12</div>':`<div class="x_lbl">Semana ${P.w} de 13</div><h3>${P.t}</h3><p style="font-size:13px;color:var(--fg2)">${P.d}</p>`;
+  const P=xPhase(),pc=document.getElementById('x-phase-card');if(pc)pc.innerHTML=t<0?'<div class="x_lbl">Começa em 02/01</div>':`<div class="x_lbl">Semana ${P.w} de 13</div><h3>${P.t}</h3><p style="font-size:13px;color:var(--fg2)">${P.d}</p>`;
 }
 
 function xRenderGuide(){
   const cur=xPhase();
-  const F=[[1,'Semanas 1–4','20/12 – 16/01','Volume','Descubra seu nível em cada exercício.'],
-    [2,'Semanas 5–8','17/01 – 13/02','Mais braço','+1 série nos exercícios de braço.'],
-    [3,'Semana 9','14/02 – 20/02','Deload','Metade das séries, mesmo nível.'],
-    [4,'Semanas 10–13','21/02 – 20/03','Intenso','Braço até a falha + isometria.'],
-    [5,'Depois','a partir de 21/03','Cutting','4 a 6 semanas para tirar a gordura extra.']];
+  const F=[[1,'Semanas 1–4','02/01 – 29/01','Volume','Descubra seu nível em cada exercício.'],
+    [2,'Semanas 5–8','30/01 – 26/02','Mais braço','+1 série nos exercícios de braço.'],
+    [3,'Semana 9','27/02 – 05/03','Deload','Metade das séries, mesmo nível.'],
+    [4,'Semanas 10–13','06/03 – 02/04','Intenso','Braço até a falha + isometria.'],
+    [5,'Depois','a partir de 03/04','Cutting','4 a 6 semanas para tirar a gordura extra.']];
   document.getElementById('x-guide-phases').innerHTML=F.map(f=>`<div class="x_gph${f[0]===cur.n&&cToday()>=0?' cur':''}"><div><strong>${f[3]}</strong> <span style="color:var(--fg2);font-size:12px">· ${f[1]}</span></div><div style="font-size:12px;color:var(--fg2)">${f[2]} · ${f[4]}</div></div>`).join('');
   const ks=Object.keys(XW).sort((a,b)=>XW[a].dow-XW[b].dow);
   document.getElementById('x-guide-treinos').innerHTML=ks.map(k=>{const w=XW[k];
@@ -1410,7 +1399,7 @@ function cBuildCal(){
 let cDiaAtivo='A';
 function xTodayWorkout(){
   const dow=new Date().getDay();
-  if(todayKey()==='2026-12-20')return 'E';
+  if(todayKey()==='2027-01-02')return 'E';
   return Object.keys(XW).find(k=>XW[k].dow===dow)||'A';
 }
 function cBuildChips(){
@@ -1430,7 +1419,7 @@ function cBuildTreino(k){
   const today=todayKey();
   const savedToday=xLogs.find(L=>L.date===today&&L.w===k);
   let h=`<div class="x_card" style="border-color:${w.cor}">
-    <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:${w.cor}">${todayKey()==='2026-12-20'&&k==='E'?'Dom 20/12 · hoje · início':C_DIAS_SEMANA[w.dow]+(w.dow===dow?' · hoje':'')}</div>
+    <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:${w.cor}">${todayKey()==='2027-01-02'&&k==='E'?'Sáb 02/01 · hoje · início':C_DIAS_SEMANA[w.dow]+(w.dow===dow?' · hoje':'')}</div>
     <h3 style="font-size:1.5rem">${w.nome}</h3>
     <p style="font-size:12px;font-weight:700;color:var(--acc-fg);margin-bottom:4px">Semana ${xPhase().w}/13 · ${xPhase().t}</p>
     <p style="font-size:13px;color:var(--fg2)">${w.nota}</p>
