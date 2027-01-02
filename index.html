@@ -679,14 +679,22 @@ body{padding-bottom:0!important}
   <div class="c_stats" id="cl-stats"></div>
   <div class="c_nav" style="margin-top:14px">
     <button class="c_tab active" onclick="clTab('hoje',this)">Hoje</button>
-    <button class="c_tab" onclick="clTab('hist',this)">Histórico</button>
+    <button class="c_tab" onclick="clTab('hist',this)">Concluídos</button>
+    <button class="c_tab" onclick="clTab('pool',this)">Assuntos</button>
     <button class="c_tab" onclick="clTab('ciencia',this)">Por que funciona</button>
   </div>
   <div id="cl-hoje" class="cl_sec">
     <div class="x_card">
       <div class="x_lbl">Assunto de hoje</div>
       <div id="cl-sug" style="font-size:13px;color:var(--fg2);margin:4px 0 8px"></div>
-      <input id="cl-ass" class="x_inp" style="width:100%" placeholder="Ex.: como funciona um disjuntor">
+      <div class="c_chips" id="cl-cats" style="margin-bottom:10px"></div>
+      <div id="cl-rol" style="background:var(--bg3);border-radius:12px;padding:18px 14px;text-align:center;min-height:64px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;line-height:1.35;transition:opacity .1s"></div>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+        <button class="accent-btn" id="cl-spin" onclick="clSpin()" style="flex:1">🎲 Roletar assunto</button>
+        <button class="ghost-btn" onclick="clUsar()">Usar este</button>
+      </div>
+      <div class="c_lbl" id="cl-rest" style="margin:8px 0 10px"></div>
+      <input id="cl-ass" class="x_inp" style="width:100%;text-align:left;font-family:inherit;padding:10px" placeholder="Ou escreva o seu assunto">
       <div class="x_lbl" style="margin-top:12px">Para quem você vai explicar</div>
       <div class="c_chips" id="cl-pub" style="margin-top:6px"></div>
     </div>
@@ -714,7 +722,14 @@ body{padding-bottom:0!important}
     </div>
     <div class="c_aviso" id="cl-sem"></div>
   </div>
-  <div id="cl-hist" class="cl_sec" hidden><div class="x_card" id="cl-list"></div></div>
+  <div id="cl-hist" class="cl_sec" hidden>
+    <input id="cl-busca" class="x_inp" style="width:100%;text-align:left;font-family:inherit;padding:10px;margin-bottom:10px" placeholder="Buscar assunto concluído" oninput="clRender()">
+    <div class="x_card" id="cl-list"></div></div>
+  <div id="cl-pool" class="cl_sec" hidden>
+    <div class="x_card"><div class="x_lbl">Adicionar assunto na roleta</div>
+      <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><input id="cl-novo" class="x_inp" style="flex:1;min-width:0;text-align:left;font-family:inherit;padding:10px" placeholder="Ex.: o que é fator de potência">
+      <select id="cl-novo-cat" class="x_inp"></select><button class="save-btn" onclick="clAddPool()">Adicionar</button></div></div>
+    <div id="cl-poollist"></div></div>
   <div id="cl-ciencia" class="cl_sec" hidden>
     <div class="x_card"><div class="x_lbl">1 · "Eu sei, mas não consigo explicar"</div><p style="font-size:13.5px;line-height:1.6">Pesquisadores de Yale (Rozenblit e Keil, 2002) mostraram que as pessoas acham que entendem um assunto muito melhor do que entendem. O nome é <strong>ilusão de profundidade explicativa</strong>. Ela é forte justamente no saber "como e por que" algo funciona, e some quando a pessoa tenta explicar. Por isso o passo 2 é explicar <strong>sem olhar</strong>: é ali que aparece o que falta.</p></div>
     <div class="x_card"><div class="x_lbl">2 · Preparar para ensinar faz aprender mais</div><p style="font-size:13.5px;line-height:1.6">Estudar já sabendo que vai ensinar alguém melhora a compreensão (Fiorella e Mayer, 2013). Explicar <strong>em vídeo ou áudio</strong> funcionou melhor que só reler, e melhor que explicar por escrito (Hoogerheide e colegas). Por isso a gravação.</p></div>
@@ -2329,6 +2344,36 @@ function orRender(){
 })();
 
 // ═══════════ CLAREZA ═══════════
+
+// ── ROLETA DE ASSUNTOS ──
+const CL_CATS={trab:'Trabalho',fe:'Bíblia e fé',mundo:'Dia a dia',mente:'Mente e hábitos'};
+const CL_POOL0={trab:['Como funciona um disjuntor','O que é curto-circuito','Diferença entre tensão, corrente e resistência','Por que existe o fio terra','Para que serve uma subestação','O que faz um transformador','O que é um DR e por que salva vidas','Por que o motor esquenta','Como funciona um contator','O que é fator de potência','Por que a lâmpada LED gasta menos','Como funciona a bomba de incêndio','Por que se faz manutenção preventiva','O que é queda de tensão','Monofásico, bifásico e trifásico','Como funciona o para-raios'],
+ fe:['O que é graça','O que é a justificação pela fé','Por que Jesus falava em parábolas','O que é o Reino de Deus','Por que Jesus precisou morrer','O que é arrependimento','O que é o Espírito Santo','O que significa "nascer de novo"','Por que Paulo e Tiago parecem discordar sobre fé e obras','O que é a Lei no Antigo Testamento','Por que existem 4 evangelhos','O que é a Páscoa e a Santa Ceia','O que é santificação','O que Jesus quis dizer com "Filho do Homem"','O que é batismo','Por que orar se Deus já sabe tudo'],
+ mundo:['Como funciona a internet','Por que o céu é azul','Como funciona o Pix','O que são juros compostos','Por que a geladeira gela','Como o avião voa','Como funciona a inflação','Por que chove','Como funciona uma vacina','O que é inteligência artificial','Como funciona o GPS','Por que o pão cresce','Como funciona o cartão de crédito','O que é um algoritmo','Como a energia chega até a sua casa','Por que o gelo boia'],
+ mente:['Como se forma um hábito','Por que a gente procrastina','Por que dormir bem melhora a memória','Como o músculo cresce','O que é dopamina','Por que explicar ajuda a aprender','Como funciona a memória','Por que o nervosismo faz a voz tremer','O que é proteína e para que serve','Por que o fôlego melhora com treino']};
+function clPool(){const p=ls.get('cl_pool',null);if(p)return p;const o={};for(const k in CL_POOL0)o[k]=CL_POOL0[k].slice();return o;}
+function clFeitos(){const f={};Object.values(clS.days).forEach(d=>{if(d.ass)f[d.ass.trim().toLowerCase()]=1;});return f;}
+function clDisp(cat){const p=clPool(),f=clFeitos();const out=[];for(const k in p){if(cat&&cat!==k)continue;p[k].forEach(a=>{if(!f[a.toLowerCase()])out.push([k,a]);});}return out;}
+function clSpin(){const c=clCur();const d=clDisp(c.cat);const el=document.getElementById('cl-rol');
+  if(!d.length){el.textContent='Você concluiu todos desta categoria 🎉';return;}
+  const btn=document.getElementById('cl-spin');btn.disabled=true;let n=0;const tot=14;
+  const tick=()=>{const x=d[Math.floor(Math.random()*d.length)];el.textContent=x[1];n++;
+    if(n<tot)setTimeout(tick,40+n*12);else{c.rol=x[1];c.rolCat=x[0];clSave();btn.disabled=false;el.style.color='var(--fg)';}};
+  el.style.color='var(--fg2)';tick();}
+function clUsar(){const c=clCur();if(!c.rol)return;c.ass=c.rol;c.assCat=c.rolCat;clSave();document.getElementById('cl-ass').value=c.ass;clRender();}
+function clCat(k){const c=clCur();c.cat=c.cat===k?null:k;clSave();clRender();}
+function clAddPool(){const i=document.getElementById('cl-novo'),v=i.value.trim();if(!v)return;const k=document.getElementById('cl-novo-cat').value;const p=clPool();
+  if(!p[k].some(a=>a.toLowerCase()===v.toLowerCase()))p[k].push(v);ls.set('cl_pool',p);i.value='';clRender();}
+function clDelPool(k,idx){const p=clPool();p[k].splice(idx,1);ls.set('cl_pool',p);clRender();}
+function clReabrir(k){delete clS.days[k];clSave();clRender();}
+function clRenderRol(){const c=clCur();
+  document.getElementById('cl-cats').innerHTML=`<button class="c_chip${!c.cat?' active':''}" onclick="clCat(null)">Todos</button>`+Object.entries(CL_CATS).map(([k,v])=>`<button class="c_chip${c.cat===k?' active':''}" onclick="clCat('${k}')">${v}</button>`).join('');
+  const el=document.getElementById('cl-rol');if(!document.getElementById('cl-spin').disabled)el.textContent=c.rol||'Toque em roletar';
+  const p=clPool();let all=0;for(const k in p)if(!c.cat||c.cat===k)all+=p[k].length;
+  document.getElementById('cl-rest').textContent=`${clDisp(c.cat).length} de ${all} assuntos ainda não concluídos${c.cat?' em '+CL_CATS[c.cat]:''}`;
+  const sel=document.getElementById('cl-novo-cat');if(!sel.options.length)sel.innerHTML=Object.entries(CL_CATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+  const f=clFeitos();
+  document.getElementById('cl-poollist').innerHTML=Object.entries(CL_CATS).map(([k,v])=>`<div class="x_card"><div class="x_lbl">${v} · ${p[k].filter(a=>f[a.toLowerCase()]).length}/${p[k].length} concluídos</div>`+p[k].map((a,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);font-size:14px"><span style="${f[a.toLowerCase()]?'color:var(--fg2);text-decoration:line-through':''}">${a}</span><button class="small-btn" style="padding:4px 9px" onclick="clDelPool('${k}',${i})" aria-label="remover">✕</button></div>`).join('')+'</div>').join('');}
 const CL_PUB=['Criança de 10 anos','Colega sem formação na área','Especialista'];
 const CL_SUG=['Domingo: refaça a pior explicação da semana','Segunda: algo do trabalho (manutenção, subestação)','Terça: algo do trabalho','Quarta: algo do trabalho','Quinta: algo da leitura (livro ou evangelhos)','Sexta: algo da leitura','Sábado: algo que você NÃO sabe, aprendido hoje do zero'];
 const CL_STEPS=[['Diga a ideia em 1 frase, sem olhar nada','Se não sair, você ainda não entendeu. Ótimo: agora sabe o que estudar.'],
@@ -2347,8 +2392,8 @@ function clPub(i){const c=clCur();c.pub=i;clSave();clRender();}
 function clNota(n){const c=clCur();c['n'+n]=CL_CK.filter((_,i)=>c.ck[i]).length;c.ck={};clSave();clRender();}
 function clSalvar(){const c=clCur();c.ass=document.getElementById('cl-ass').value.trim();const tr=document.getElementById('cl-trav').value.trim();
   const m=document.getElementById('cl-msg');if(!c.ass){m.textContent='Escreva o assunto primeiro.';return;}if(c.n1==null){m.textContent='Salve a nota de pelo menos 1 gravação.';return;}
-  clS.days[c.d]={ass:c.ass,pub:c.pub,n1:c.n1,n2:c.n2,trav:tr,esc:c.esc||''};clSave();m.textContent='✅ Salvo no histórico.';clRender();}
-function clRender(){if(!document.getElementById('cl-steps'))return;const c=clCur();const dow=new Date().getDay();
+  clS.days[c.d]={ass:c.ass,cat:c.assCat||null,pub:c.pub,n1:c.n1,n2:c.n2,trav:tr,esc:c.esc||''};clSave();m.textContent='✅ Salvo no histórico.';clRender();}
+function clRender(){if(!document.getElementById('cl-steps'))return;const c=clCur();const dow=new Date().getDay();clRenderRol();
   document.getElementById('cl-sug').textContent='Sugestão de hoje: '+CL_SUG[dow];
   const a=document.getElementById('cl-ass');if(document.activeElement!==a)a.value=c.ass||(clS.days[c.d]||{}).ass||'';a.oninput=()=>{c.ass=a.value;clSave();};
   const es=document.getElementById('cl-esc');if(document.activeElement!==es)es.value=c.esc||(clS.days[c.d]||{}).esc||'';
@@ -2365,7 +2410,8 @@ function clRender(){if(!document.getElementById('cl-steps'))return;const c=clCur
   const notas=ks.map(k=>clS.days[k].n2??clS.days[k].n1).filter(x=>x!=null);const med=notas.slice(-7);
   document.getElementById('cl-stats').innerHTML=`<div class="c_stat"><div class="c_num">${tot}</div><div class="c_lbl">Explicações</div></div><div class="c_stat"><div class="c_num">${last7.length}/7</div><div class="c_lbl">Últimos 7 dias</div></div><div class="c_stat"><div class="c_num">${med.length?(med.reduce((a,b)=>a+b,0)/med.length).toFixed(1).replace('.',','):'—'}</div><div class="c_lbl">Nota média</div></div>`;
   document.getElementById('cl-sem').innerHTML=dow===6||dow===0?'<strong>Teste da semana:</strong> explique 1 assunto para uma pessoa de verdade e peça que ela repita com as palavras dela. O que sair errado foi você que explicou mal. Anote em "Onde eu travei".':'<strong>Sábado ou domingo:</strong> teste da repetição com uma pessoa de verdade.';
-  document.getElementById('cl-list').innerHTML=tot?ks.slice().reverse().map(k=>{const d=clS.days[k];return `<div class="session-item"><div style="display:flex;justify-content:space-between;gap:8px"><strong style="font-size:14px">${d.ass}</strong><span class="c_lbl">${dFmt(k)}</span></div><div style="font-size:12px;color:var(--fg2);margin-top:2px">${CL_PUB[d.pub]} · 1ª ${d.n1??'—'}/5 → 2ª ${d.n2??'—'}/5</div>${d.esc?`<details style="margin-top:4px"><summary class="c_lbl" style="cursor:pointer">Ver explicação escrita</summary><div style="font-size:13px;white-space:pre-wrap;margin-top:4px">${d.esc.replace(/</g,'&lt;')}</div></details>`:''}${d.trav?`<div style="font-size:13px;margin-top:4px">Travei: ${d.trav}</div>`:''}</div>`;}).join(''):'<p style="font-size:13px;color:var(--fg2)">Nenhuma explicação ainda.</p>';}
+  const q=(document.getElementById('cl-busca').value||'').trim().toLowerCase();const ksF=ks.filter(k=>!q||clS.days[k].ass.toLowerCase().includes(q));
+  document.getElementById('cl-list').innerHTML=ksF.length?ksF.slice().reverse().map(k=>{const d=clS.days[k];return `<div class="session-item"><div style="display:flex;justify-content:space-between;gap:8px"><strong style="font-size:14px">${d.ass}</strong><span class="c_lbl">${dFmt(k)}</span></div><div style="font-size:12px;color:var(--fg2);margin-top:2px">${d.cat?CL_CATS[d.cat]+' · ':''}${CL_PUB[d.pub]} · 1ª ${d.n1??'—'}/5 → 2ª ${d.n2??'—'}/5</div>${d.esc?`<details style="margin-top:4px"><summary class="c_lbl" style="cursor:pointer">Ver explicação escrita</summary><div style="font-size:13px;white-space:pre-wrap;margin-top:4px">${d.esc.replace(/</g,'&lt;')}</div></details>`:''}${d.trav?`<div style="font-size:13px;margin-top:4px">Travei: ${d.trav}</div>`:''}<button class="small-btn" style="margin-top:6px;padding:4px 10px" onclick="clReabrir('${k}')">↺ Voltar para a roleta</button></div>`;}).join(''):`<p style="font-size:13px;color:var(--fg2)">${q?'Nada encontrado.':'Nenhuma explicação concluída ainda.'}</p>`;}
 // ═══════════════════════════════════════════════════════
 // INIT
 // ═══════════════════════════════════════════════════════
@@ -2414,7 +2460,7 @@ cBuildTreino(cDiaAtivo);
 xRenderFol();
 
 // ── BACKUP ──
-const BK_KEYS=['cl_state','hub_ev','hub_lastbk','hub_study','or_state','ox_weeks','fx_games','gx_load','gx_logs','gx_body','gx_peso','hub_checks','hub_water','hub_calcount','hub_sessions','cf_checked','cf_days','cf_pull','cx_levels','cx_logs','cx_fol','cx_jogos','cx_body','cx_game'];
+const BK_KEYS=['cl_pool','cl_state','hub_ev','hub_lastbk','hub_study','or_state','ox_weeks','fx_games','gx_load','gx_logs','gx_body','gx_peso','hub_checks','hub_water','hub_calcount','hub_sessions','cf_checked','cf_days','cf_pull','cx_levels','cx_logs','cx_fol','cx_jogos','cx_body','cx_game'];
 function bkAlert(){const el=document.getElementById('bk-alert');if(!el)return;let last=null;try{last=localStorage.getItem('hub_lastbk');}catch(e){}
   const dias=last?Math.round((dParse(todayKey())-dParse(last))/86400000):null;const dom=new Date().getDay()===0;
   const show=(dom&&last!==todayKey())||dias===null||dias>=7;el.hidden=!show;el.style.display=show?'flex':'none';
