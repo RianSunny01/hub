@@ -2385,14 +2385,14 @@ function orRender(){
 })();
 
 
-// ── LEITURA: degraus 30→40→50 (mín. 20) + livros + resenha ──
+// ── LEITURA: 50 págs/dia (mín. 20) + livros + resenha ──
 const LV_INI='2027-01-02',LV_MIN=20;
 function lvGet(){return ls.get('hub_books',{cur:null,log:{},caps:{},done:[]});}
 function lvSave(b){ls.set('hub_books',b);}
 function lvMeta(){const b=lvGet();const t=todayKey();const d=Math.round((dParse(t)-dParse(LV_INI))/86400000);
-  let step=d<14?0:d<28?1:2;let falhas=0;
+  let falhas=0;
   for(let i=1;i<=7;i++){const x=new Date(dParse(t));x.setDate(x.getDate()-i);const k=dKey(x);if(k<LV_INI)break;if((b.log[k]||0)<LV_MIN)falhas++;}
-  const caiu=falhas>=2&&step>0;if(caiu)step--;return {meta:[30,40,50][step],falhas,caiu};}
+  const caiu=falhas>=2;return {meta:50,falhas,caiu};}
 function lvHoje(){return lvGet().log[todayKey()]||0;}
 function lvMark(){const h=lvHoje(),t=getCheckToday();const ok=h>=LV_MIN;if(!!t.leitura!==ok){t.leitura=ok;saveCheckToday(t);renderChecks();}}
 function lvNovo(){const t=document.getElementById('lv-t').value.trim(),tot=+document.getElementById('lv-tot').value,pg=Math.max(0,+document.getElementById('lv-pg0').value||0);
@@ -2415,7 +2415,7 @@ function lvRender(){if(!document.getElementById('lv-card'))return;const b=lvGet(
     document.getElementById('lv-nome').textContent=c.t;document.getElementById('lv-pg').textContent=`pág. ${c.pg} de ${c.tot}`;
     document.getElementById('lv-bar').style.width=pct.toFixed(1)+'%';
     const falta=c.tot-c.pg,dias=Math.ceil(falta/M.meta);const prev=new Date();prev.setDate(prev.getDate()+dias);
-    document.getElementById('lv-info').innerHTML=(falta>0?`Faltam ${falta} págs · no ritmo de ${M.meta}/dia termina em ~${dias} dia${dias===1?'':'s'} (${prev.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})})`:'Livro terminado: faça a resenha')+(M.caiu?`<br><span style="color:var(--orange)">Meta voltou um degrau: ${M.falhas} dias abaixo de ${LV_MIN} págs nos últimos 7.</span>`:'');
+    document.getElementById('lv-info').innerHTML=(falta>0?`Faltam ${falta} págs · no ritmo de ${M.meta}/dia termina em ~${dias} dia${dias===1?'':'s'} (${prev.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})})`:'Livro terminado: faça a resenha')+(M.caiu?`<br><span style="color:var(--orange)">Atenção: ${M.falhas} dias abaixo de ${LV_MIN} págs nos últimos 7. Se continuar, a meta de 50 está pesada demais.</span>`:'');
     document.getElementById('lv-caps').textContent=`hoje: ${b.caps[todayKey()]||0} capítulo(s) explicado(s)`;
     document.getElementById('lv-set').value=c.pg;document.getElementById('lv-res').hidden=!c.res;}
   document.getElementById('lv-donebox').hidden=!b.done.length;document.getElementById('lv-donesum').textContent=`Livros concluídos (${b.done.length})`;
