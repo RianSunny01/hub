@@ -530,6 +530,7 @@ body{padding-bottom:0!important}
     <span>Hoje: <strong id="today-lbl"></strong></span>
     <button class="small-btn" onclick="resetDay()">↺ Resetar dia</button>
   </div>
+  <div id="bk-alert" class="c_aviso" hidden style="margin-top:10px;align-items:center;gap:10px;justify-content:space-between"><span id="bk-alert-t"></span><button class="accent-btn" style="padding:8px 12px;white-space:nowrap" onclick="bkCopy();document.getElementById('bk-txt').scrollIntoView({behavior:'smooth',block:'center'})">Fazer backup</button></div>
 
   <div class="sec-lbl">Espiritual</div>
   <div class="check-row" id="cr-oracao" onclick="toggleCheck('oracao')">
@@ -537,6 +538,20 @@ body{padding-bottom:0!important}
   </div>
   <div class="check-row" id="cr-biblia" onclick="toggleCheck('biblia')">
     <div class="cbox" id="cb-biblia"></div><span class="clabel">5 capítulos da Bíblia</span>
+  </div>
+  <div class="x_card" id="ev-card" style="margin:-2px 0 8px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span style="font-weight:600">Evangelhos · <span id="ev-lt"></span></span><span class="c_lbl" id="ev-pos"></span></div>
+    <div class="c_progbar" style="margin:10px 0 4px"><div class="c_progfill" id="ev-bar" style="width:0%;background:var(--accent)"></div></div>
+    <div class="c_lbl" id="ev-tot" style="margin-bottom:10px"></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <button class="accent-btn" onclick="evAdd(5)">+5 capítulos</button>
+      <button class="ghost-btn" onclick="evAdd(1)">+1</button>
+      <button class="ghost-btn" onclick="evAdd(-1)" aria-label="voltar 1 capítulo">↺</button>
+      <details style="width:100%"><summary class="c_lbl" style="cursor:pointer;margin-top:4px">Ajustar onde estou</summary>
+        <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
+          <select id="ev-sl" class="x_inp" style="flex:1"></select><select id="ev-sb" class="x_inp" style="flex:1"></select><input id="ev-sc" class="x_inp" type="number" min="1" style="width:70px" placeholder="cap.">
+          <button class="ghost-btn" onclick="evSet()">Salvar</button></div></details>
+    </div>
   </div>
   <div class="check-row" id="cr-leitura" onclick="toggleCheck('leitura')">
     <div class="cbox" id="cb-leitura"></div><span class="clabel">20 páginas de leitura (livro)</span>
@@ -779,13 +794,13 @@ body{padding-bottom:0!important}
       </div>
       <h1>Bulking<br>13 Semanas</h1>
       <p style="color:var(--fg2);margin-top:8px;font-size:14px;">Em casa: só peso do corpo + barra fixa. Equipamento só depois de chegar num bom nível.</p>
-      <div class="x_card" style="margin-top:14px">
-        <div class="x_lbl">Semana Padrão</div>
-        <div id="x-week-grid" class="x_week"></div>
+      <details class="x_card x_det" style="margin-top:14px">
+        <summary class="x_lbl">Semana padrão</summary>
+        <div id="x-week-grid" class="x_week" style="margin-top:10px"></div>
         <div style="display:flex;gap:12px;margin-top:10px;flex-wrap:wrap;font-size:11px;color:var(--fg2)">
           <span>💪 5×/semana, seg a sex</span><span>⚽ quinta</span><span>😴 sáb e dom</span>
         </div>
-      </div>
+      </details>
     </div>
     <div class="c_stats">
       <div class="c_stat"><div class="c_num" id="c-dias-feitos">0</div><div class="c_lbl">Treinos</div></div>
@@ -797,7 +812,7 @@ body{padding-bottom:0!important}
       <div class="c_progbar"><div class="c_progfill" id="c-prog" style="width:0%"></div></div>
     </div>
     <div class="x_card" id="x-phase-card"></div>
-    <details class="x_card x_det" open>
+    <details class="x_card x_det">
       <summary class="x_lbl">🗓 Fases do plano</summary>
       <div id="x-guide-phases"></div>
     </details>
@@ -1030,6 +1045,25 @@ function renderHC(){
   if(hcSel){const d=checkData[hcSel]||{};det=`<div style="margin-bottom:4px"><strong>${dFmt(hcSel,{weekday:'long',day:'2-digit',month:'2-digit'})}</strong> · ${hcCount(hcSel)}/${N}</div>`+CHECKS.map(c=>`<div style="color:${d[c]?'var(--green)':'var(--fg2)'}">${d[c]?'✓':'✗'} ${CHECK_NAMES[c]}</div>`).join('');}
   document.getElementById('hc-det').innerHTML=det;
 }
+// ── EVANGELHOS 7× (89 capítulos por leitura) ──
+const EV_B=[['Mateus',28],['Marcos',16],['Lucas',24],['João',21]],EV_N=89,EV_V=7;
+function evGet(){return ls.get('hub_ev',{n:0,log:{}});}
+function evPos(n){const lt=Math.floor(n/EV_N);let r=n%EV_N,i=0;while(r>=EV_B[i][1]){r-=EV_B[i][1];i++;}return {lt,b:i,c:r+1};}
+function evAdd(d){const e=evGet();const n0=e.n;e.n=Math.max(0,Math.min(EV_N*EV_V,e.n+d));const k=todayKey();e.log[k]=Math.max(0,(e.log[k]||0)+(e.n-n0));ls.set('hub_ev',e);
+  if(d>0&&e.log[k]>=5){const t=getCheckToday();if(!t.biblia){t.biblia=true;saveCheckToday(t);renderChecks();}}evRender();}
+function evSet(){const lt=+document.getElementById('ev-sl').value,b=+document.getElementById('ev-sb').value;let c=Math.max(1,Math.min(EV_B[b][1],+document.getElementById('ev-sc').value||1));
+  let n=lt*EV_N;for(let i=0;i<b;i++)n+=EV_B[i][1];n+=c-1;const e=evGet();e.n=n;ls.set('hub_ev',e);evRender();}
+function evRender(){const e=evGet();if(!document.getElementById('ev-card'))return;
+  if(e.n>=EV_N*EV_V){document.getElementById('ev-lt').textContent='propósito concluído';document.getElementById('ev-pos').textContent='7 de 7';document.getElementById('ev-bar').style.width='100%';document.getElementById('ev-tot').textContent=`${EV_N*EV_V} de ${EV_N*EV_V} capítulos`;return;}
+  const p=evPos(e.n),feitos=e.n%EV_N;
+  document.getElementById('ev-lt').textContent=`leitura ${p.lt+1} de ${EV_V}`;
+  document.getElementById('ev-pos').textContent=`próximo: ${EV_B[p.b][0]} ${p.c}`;
+  document.getElementById('ev-bar').style.width=(feitos/EV_N*100).toFixed(1)+'%';
+  const hoje=e.log[todayKey()]||0;
+  document.getElementById('ev-tot').textContent=`${feitos} de ${EV_N} capítulos nesta leitura · hoje: ${hoje} · total: ${e.n} de ${EV_N*EV_V}`;
+  const sl=document.getElementById('ev-sl'),sb=document.getElementById('ev-sb');
+  if(!sl.options.length){sl.innerHTML=Array.from({length:EV_V},(_,i)=>`<option value="${i}">Leitura ${i+1}</option>`).join('');sb.innerHTML=EV_B.map((b,i)=>`<option value="${i}">${b[0]}</option>`).join('');}
+  sl.value=p.lt;sb.value=p.b;document.getElementById('ev-sc').value=p.c;}
 function renderChecks(){
   const t=getCheckToday();
   CHECKS.forEach(k=>{
@@ -2268,7 +2302,7 @@ tRequestWakeLock();
 
 renderChecks();
 renderWater();
-renderStudy();
+renderStudy();evRender();bkAlert();
 renderCalCount();
 fxRender();
 oxRender();
@@ -2285,10 +2319,14 @@ cBuildTreino(cDiaAtivo);
 xRenderFol();
 
 // ── BACKUP ──
-const BK_KEYS=['hub_study','or_state','ox_weeks','fx_games','gx_load','gx_logs','gx_body','gx_peso','hub_checks','hub_water','hub_calcount','hub_sessions','cf_checked','cf_days','cf_pull','cx_levels','cx_logs','cx_fol','cx_jogos','cx_body','cx_game'];
+const BK_KEYS=['hub_ev','hub_lastbk','hub_study','or_state','ox_weeks','fx_games','gx_load','gx_logs','gx_body','gx_peso','hub_checks','hub_water','hub_calcount','hub_sessions','cf_checked','cf_days','cf_pull','cx_levels','cx_logs','cx_fol','cx_jogos','cx_body','cx_game'];
+function bkAlert(){const el=document.getElementById('bk-alert');if(!el)return;let last=null;try{last=localStorage.getItem('hub_lastbk');}catch(e){}
+  const dias=last?Math.round((dParse(todayKey())-dParse(last))/86400000):null;const dom=new Date().getDay()===0;
+  const show=(dom&&last!==todayKey())||dias===null||dias>=7;el.hidden=!show;el.style.display=show?'flex':'none';
+  document.getElementById('bk-alert-t').innerHTML=dias===null?'<strong>Nenhum backup ainda.</strong> Seus dados só existem neste celular.':`<strong>Backup da semana.</strong> Último: há ${dias} dia${dias===1?'':'s'}.`;}
 function bkCopy(){
   const o={};BK_KEYS.forEach(k=>{try{const v=localStorage.getItem(k);if(v!=null)o[k]=v;}catch(e){}});
-  const txt=JSON.stringify({hub:1,d:o});
+  const txt=JSON.stringify({hub:1,d:o});try{localStorage.setItem('hub_lastbk',todayKey());}catch(e){}bkAlert();
   const ta=document.getElementById('bk-txt');ta.value=txt;
   const ok=()=>document.getElementById('bk-msg').textContent='✅ Copiado. Agora cole no outro lugar e toque em Importar.';
   try{navigator.clipboard.writeText(txt).then(ok,()=>{ta.select();document.getElementById('bk-msg').textContent='Selecionei o texto: copie manualmente.';});}
