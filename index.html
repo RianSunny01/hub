@@ -545,20 +545,6 @@ body{padding-bottom:0!important}
   <div class="check-row" id="cr-biblia" onclick="toggleCheck('biblia')">
     <div class="cbox" id="cb-biblia"></div><span class="clabel">5 capítulos da Bíblia</span>
   </div>
-  <div class="x_card" id="ev-card" style="margin:-2px 0 8px">
-    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span style="font-weight:600">Evangelhos · <span id="ev-lt"></span></span><span class="c_lbl" id="ev-pos"></span></div>
-    <div class="c_progbar" style="margin:10px 0 4px"><div class="c_progfill" id="ev-bar" style="width:0%;background:var(--accent)"></div></div>
-    <div class="c_lbl" id="ev-tot" style="margin-bottom:10px"></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-      <button class="accent-btn" onclick="evAdd(5)">+5 capítulos</button>
-      <button class="ghost-btn" onclick="evAdd(1)">+1</button>
-      <button class="ghost-btn" onclick="evAdd(-1)" aria-label="voltar 1 capítulo">↺</button>
-      <details style="width:100%"><summary class="c_lbl" style="cursor:pointer;margin-top:4px">Ajustar onde estou</summary>
-        <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
-          <select id="ev-sl" class="x_inp" style="flex:1"></select><select id="ev-sb" class="x_inp" style="flex:1"></select><input id="ev-sc" class="x_inp" type="number" min="1" style="width:70px" placeholder="cap.">
-          <button class="ghost-btn" onclick="evSet()">Salvar</button></div></details>
-    </div>
-  </div>
   <div class="check-row" id="cr-leitura" onclick="toggleCheck('leitura')">
     <div class="cbox" id="cb-leitura"></div><span class="clabel" id="lv-lbl">Leitura do livro</span>
   </div>
